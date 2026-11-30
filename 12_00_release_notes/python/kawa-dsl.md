@@ -9,6 +9,87 @@ kawa version
 
 The versions are listed newest first. Each one lists what a user of the command line can see; internal changes are left out.
 
+## 2.5.9
+
+**Release date:** 30 November 2026
+
+**New**
+
+* **Import** — `kawa import <bundle> --workspace-id=N --reseed` replaces the rows of the editable datasources with those of the bundle. Their rows are deleted, then the bundle's are loaded; no definition changes. `--plan-only` shows the row counts first.
+* **Import** — the rows of a bundle are also loaded into a datasource the target holds with no row, when the import applies a change. A datasource that holds rows keeps them.
+* **Import** — each data file is named, with its number of rows, before it is loaded.
+* **Export** — `kawa export --latest-skill-only --latest-artifact-only` carries only the latest version of each skill and each artifact.
+* **Access** — `dsl/access.toml` says who edits the rows of an editable datasource, and which columns (`[data_editing.<datasource tag>]`).
+* **Access** — a team can be given the admin level of sharing (`admin = [...]`).
+* **Workflows** — a `loop` task runs its tasks once per row of a table, one row at a time or all at once.
+* **Train** — `kawa train diff` lists what the development workspace holds that the open train does not. `--json` and `--exit-code` are for scripts.
+* **Plan** — `kawa plan` lists first what `kawa commit` applies, then, apart, what differs on KAWA while its file is unchanged.
+* **Plan** — the server validates new and changed formulas at plan, those of a new sheet included.
+* **Plan** — a changed workflow names the tasks and the keys that differ.
+* **Plan** — a warning names each formula that reads an archived column, and each `num_rows_limit` that is ignored.
+* **Artifacts** — `kawa artifact user tasks` lists the workflow forms and approvals waiting for you, reads one, and completes it.
+
+**Now refused at plan**
+
+These were accepted, then failed at commit or at the next run. The refusal names the entity and the cause.
+
+* **Datasources** — `editable = true` on a datasource of another kind.
+* **Workflows** — an export without its table name, or two exports naming one table without the same tag.
+* **Workflows** — an export that would change a table another workflow writes.
+* **Workflows** — an export pointed at another step once it fills its table, or whose table loses its key.
+* **Workflows** — an export column declared with another type than its step delivers, or with a new tag for a name its table already holds.
+* **Workflows** — dropping or renaming a stacked column that an export declares.
+* **Workflows** — a python step fed a column of another type than its script declares.
+* **Workflows** — an input given to a child workflow that does not declare it, and dropping an input that a parent fills.
+* **Workflows** — a chart task on a sheet that names a column by its display name, and a filter on a workflow variable that no step binds.
+* **Sheets** — a new lookup declared with a number type KAWA does not store, a lookup joined on a column calculated from a window column, and a lookup filter without `enabled`.
+
+**Fixes**
+
+* **Commit** — `kawa commit <path>` records in git only the files it applied. Other pending changes were recorded without being applied.
+* **Commit** — a delete the server refuses fails the commit and stays pending. It was counted as done.
+* **Commit** — a workflow delete the server does not answer in time fails the commit and stays pending.
+* **Commit** — on a clean tree, `kawa commit --delete` applies the deletions that `kawa plan` lists.
+* **Commit** — after a commit that stops on an error, the next plan lists what the next commit applies.
+* **Import** — a commit that fails during an import no longer leaves the datasources it created without their rows.
+* **Export** — rows the key may not read are skipped and reported. They stopped the export.
+* **Plan** — a formula that the server only rewrites in its own form no longer appears as changed.
+* **Plan** — chart tasks, dashboard widgets, forms, routing branches and exports left as they were no longer appear as changed after a refresh.
+* **Plan** — date rules, text filters, and filters written `filters = []` no longer appear as changed after a refresh.
+* **Plan** — a workflow filter moved to another variable, and a `group_by` deleted from a compute, are planned changes. They were ignored.
+* **Pull** — local files are put back byte for byte. A zip could come back corrupted.
+* **Pull** — the local changes it sets aside and puts back are named.
+* **Pull** — an archived artifact or skill leaves the tree.
+* **Pull** — the columns of an export are named by their label, never by an internal id.
+* **Workflows** — a workflow with a JOIN on a typed column can be saved again.
+* **Workflows** — a compute on another task applies its grouping, its sorting and its filters.
+* **Workflows** — a compute on another task takes its fields by the column names of that task.
+* **Workflows** — steps nested in a routing or if/else branch keep their columns when the workflow is saved. The next run failed at the export.
+* **Workflows** — a stacked column that is removed and added back keeps its identity, and the export keeps working.
+* **Workflows** — a key column of an export table can be renamed in KAWA without blocking later saves of its workflow.
+* **Workflows** — a new export table has the key order its definition declares.
+* **Workflows** — an export that lost its `datasource_tag` gets the tag of its table back, not a new one.
+* **Workflows** — a parent workflow hands its child a date, a date-time or a number as the value, not as its display text.
+* **Workflows** — a change to the inputs of a child workflow also saves the workflows that call it.
+* **Workflows** — a parent bound to an input that its child no longer has can be read and saved again. It blocked every command on the workspace.
+* **Workflows** — a refused workflow creation no longer leaves hidden layouts and datasources behind. A table it leaves is listed by the plan, and `kawa commit --delete` removes it.
+* **Charts** — scatter, pie and boxplot tasks written by `kawa pull` can be edited and committed. A scatter lost its axes; a pie or a boxplot stopped the commit.
+* **Charts** — the name given to the grouping of a scatter chart reaches KAWA.
+* **Run** — `kawa run workflow --wait` follows the run it started. It could report the success of the run before.
+* **Run** — `kawa run workflow --wait` ends at once, with an error, when the run is interrupted.
+* **Run** — when the wait reaches its limit, the message says the run goes on and how to follow it.
+* **Run** — `kawa workflows status` and `kawa workflows logs` explain a run that failed to launch. They crashed.
+* **Scripts** — `kawa scripts register` no longer reports a failure for a workflow that has an export.
+* **Patch** — `kawa patch` works on a sheet moved to another datasource.
+* **Patch** — `kawa patch` updates and deletes the rows of a table that has a key of its own.
+* **Datasources** — a live connect waits for the first load of the datasource it reads.
+* **Datasources** — a column added to the file of a file datasource keeps the tag that `kawa plan` gave it.
+* **Sheets** — a text label that looks like a function, such as `'rank (1)'`, is accepted in a formula.
+* **Sheets** — a lookup of a sheet into itself waits for the column its filter reads. It was created without its filter.
+* **Sheets** — a lookup of another sheet's column is no longer refused as a circular dependency because a local column has the same tag.
+* **Train** — `status`, `save`, `pull`, `diff` and the ticket edits read the remote first, and `save` refuses a train that is already merged.
+* **Help** — `--help` on `plan`, `refresh`, `status`, `pull`, `list` and `checkout` prints the help instead of running the command.
+
 ## 2.5.8
 
 **Release date:** 12 November 2026
