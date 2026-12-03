@@ -4,6 +4,23 @@ Release notes of Riyu, KAWA's AI co-builder. See [Riyu — AI co-builder](../riy
 
 Riyu is delivered as one image. Each version is named after the tag of that image. The versions are listed newest first.
 
+## 2.5.9-3901
+
+**Release date:** 3 December 2026
+
+**New**
+
+* **Design** — a theme can be drafted by AI from a public website or from an image (**New theme**, then **From website** or **From image**), and edited afterwards.
+* **Skills** — a personal skill shows its versions and follows the publications of its Marketplace skill.
+* **Command line** — the `kawa` command line of the agent carries the changes of kawa-dsl 2.5.9 and 2.5.10. See the [kawa-dsl release notes](python/kawa-dsl.md).
+
+**Fixes**
+
+* **Chat** — a reopened chat loads its whole history. A very long chat showed only its beginning.
+* **Chat** — a question Riyu asked can still be answered after the computer was on standby.
+* **Chat** — the queue of pending messages is simpler: it folds while a question is open, and the messages written meanwhile are sent together.
+* **Performance** — one busy project no longer slows the others down. Pages could stay on "Connecting…".
+
 ## 2.5.8-3733
 
 **Release date:** 27 November 2026

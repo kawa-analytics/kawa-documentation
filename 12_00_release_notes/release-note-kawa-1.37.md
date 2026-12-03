@@ -281,3 +281,52 @@ Delegations are created and removed by an administrator with the `ReplaceUserDel
 * **Sheets** — the SQL of a view reads the same from one computation to the next. Lookup columns filtered alike are computed with one sub-query; they were sometimes computed twice, depending on the server start.
 * **Sheets** — a view on a sheet with many lookup columns or long formulas is prepared faster: formulas are parsed with less work, and the constant key of a lookup is read once per source column.
 * **Users** — the appearance a user chooses (light, dark or system) is stored with their profile. `UpdatePrincipalContext` takes an optional `appearance`: `LIGHT`, `DARK` or `SYSTEM`. It is returned with the current user, and an unknown value is refused.
+
+### Patch 1.37.5
+
+**Server**
+
+* **Workflows** — a new step, **Route by filters** (`FILTER_ROUTING`), sends the rows of one shared view down several routes, each with its own filters.
+* **Workflows** — an export binds the columns of its step to the columns of its table by their declared tag. A table can be created before its workflow, and several workflows can write the same table.
+* **Workflows** — a data source that is reset before each insert can be written by one export only. A second export is refused when the workflow is saved: each load would wipe the rows of the other.
+* **Workflows** — a **Save Artifact** task inside a loop is refused when the workflow is saved. It belongs after the loop.
+* **Workflows** — the run history gives the type of each task, so a step that was renamed is still shown as what it is.
+* **Workflows** — a step starts sooner after the one before it. The fixed wait between two steps falls from about one second to about a quarter of a second.
+* **Workflows** — an optional file variable can be left out when a run is started. The launch failed with "File parameter … is missing".
+* **Workflows** — an empty text given to a child workflow reaches it, and a text that holds a quote, `<` or `&` is passed as written. The child failed with "Unknown property used in expression".
+* **Workflows** — an export step reports on its own load. When two runs shared a pipeline, a run could report on the load of the other.
+* **Workflows** — a lock is released when the action it protects fails. A failed deployment could block the next ones with "Could not acquire lock".
+* **Formulas** — a new function, `ROUND_HALF_UP`, rounds a half away from zero: 2.5 gives 3, -2.5 gives -3 and 2.675 gives 2.68. `ROUND` is unchanged.
+* **Formulas** — an integer next to a decimal in `IF`, `CASE`, `COALESCE`, `GREATEST` or `LEAST` is read as a decimal. The formula was saved, then failed when the sheet was opened.
+* **Formulas** — `LIKE` keeps a `%` placed inside its pattern. It was stored escaped and matched nothing.
+* **Formulas** — a rank, a running sum or a running count reads a lookup matched on a whole primary key. It read the lookup as empty.
+* **Lookups** — a COUNT lookup on its own join key returns the count. It returned the key, as text.
+* **Lookups** — a lookup or a mapping joined on a window function is computed. It was accepted, then failed when read.
+* **Filters** — a date rule whose value is not a date is refused, when a filter is changed and when a view is created. The rule was dropped without a word and the view returned every row.
+* **Filters** — on Snowflake and Trino, "contains", "begins with" and "ends with" match a value that holds `%` or `_` literally.
+* **Cache** — a query is no longer served the cached result of another query that has the same hash.
+* **Data editing** — a bulk insert binds at most 9,000 values per statement. A large insert into a wide table was refused by Databricks.
+* **Scripts** — every change of the code of a script makes a new version, and an update keeps the description of the script.
+* **Errors** — an error answer no longer carries the Java stack trace of the server. `STACKTRACE_IN_ERROR=true` brings it back; the server log keeps every trace.
+* **AI** — the Anthropic client calls the model chosen in the AI settings. It called a fixed model, which Anthropic has retired.
+* **Autopilots** — an autopilot can be created under the same tag in a second workspace.
+* **Performance** — deleting an entity, or making it private, is faster on a server that holds many workspaces. The SQL of a view is written faster and reads the same from one computation to the next.
+
+**Interface**
+
+* **Workflows** — the **Route by filters** step: one shared view, and filters on each route. A route without a filter takes every row, and each route says what happens when it gets no row.
+* **Workflows** — **Decide with AI** routes rows on the answers to a question, through a Route by filters step, and picks its input table in the action picker.
+* **Workflows** — Run history shows a renamed Loop, Routing or Route by filters step by its type.
+* **Sheets** — a linked panel filters by every selected row when the join is on a date, a date-time, a boolean or a list.
+* **Sheets** — the **Add lookup** dialog no longer lists archived columns or the private columns of other users, and the **Edit lookup** dialog closes without an error.
+* **Sheets** — a synonym inherited from the data source is no longer added a second time.
+* **Sheets** — dragging the tabs of grouped views is more reliable.
+* **Formats** — a number keeps its K, M, B or % unit in the French, Portuguese and German formats.
+* **Secrets** — editing only the description of a secret keeps its stored value.
+* **Sign-in** — a link opened while signed out is opened again after the login.
+* **Dashboards** — in a slides dashboard, Space no longer skips slides.
+* **Applications** — an application opened from another application starts on its own first page.
+
+**Workflow engine**
+
+* **History** — the details of a run give the type of each task (`taskType`). A process definition that cannot be read no longer fails the run details with an error 500: the run is listed without its task types.

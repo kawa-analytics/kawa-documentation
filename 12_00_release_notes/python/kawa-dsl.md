@@ -9,6 +9,26 @@ kawa version
 
 The versions are listed newest first. Each one lists what a user of the command line can see; internal changes are left out.
 
+## 2.5.10
+
+**Release date:** 3 December 2026
+
+**New**
+
+* **Import** — `kawa import <bundle> --files-dir PATH` supplies the files of the file datasources of a bundle exported with `--no-data`. Without them, the import stops at the plan and names each missing file.
+* **Import** — `kawa import <bundle> --empty-files` creates empty each file datasource whose file is neither in the bundle nor in `--files-dir`, so that its table, its sheet and what reads them are imported. The import names each file to put in place; `kawa commit` loads them afterwards.
+* **Workflows** — a compute or a stack step can write a table that another workflow writes, when its export declares every column of the table with the table's own tags. This needs KAWA 1.37.5; on an older server the plan still refuses it and says why.
+* **Export** — `kawa export` and `kawa pull` write every column a workflow export sends, each with its tag and its type.
+* **Sheets** — MIN and MAX are accepted on a text column: in lookups, grids, pivots, charts, top filters and workflow operands.
+
+**Fixes**
+
+* **Import** — a workspace whose workflow reads, through a lookup, the sheet on a table it makes itself is imported. The commit stopped with "commit stuck".
+* **Import** — a workspace whose export reads its own table back through a lookup is imported. This needs KAWA 1.37.5.
+* **Import** — a workflow that fills several tables in a row, each step reading the table of the step before, is imported. So are tables that form a loop through stack steps.
+* **Plan** — an archived lookup joined on a window formula no longer stops the plan when no live column reads it.
+* **Plan** — a file that declares only part of the columns of an export no longer plans an update.
+
 ## 2.5.9
 
 **Release date:** 30 November 2026
