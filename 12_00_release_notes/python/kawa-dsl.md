@@ -9,6 +9,15 @@ kawa version
 
 The versions are listed newest first. Each one lists what a user of the command line can see; internal changes are left out.
 
+## 2.5.12
+
+**Release date:** 10 December 2026
+
+**Fixes**
+
+* **Data editing** — 2.5.11 did not work with KAWA 1.37.5 and before, which give adding and removing rows together: every plan proposed to give the row rights back, and a commit that changed who edits a datasource was sent without the key these servers read. 2.5.12 reads and writes both forms. If you declare data editing in `dsl/access.toml`, skip 2.5.11.
+* **Data editing** — on KAWA 1.37.5 and before, a file that gives `add_rows` without `remove_rows`, or the reverse, is refused at plan: these servers take both or neither.
+
 ## 2.5.11
 
 **Release date:** 10 December 2026
@@ -21,11 +30,11 @@ The versions are listed newest first. Each one lists what a user of the command 
 * **Autopilots** — `pilot` is the command an autopilot operates an artifact with. It follows the flight plan the operating skill carries (`references/autopilot.toml`): the items to deal with, the steps, the gates to clear before the run closes, the metrics to read and the rules on what is written. It records every call and writes the run's report.
 * **Skills** — `kawa skills register` checks the flight plan of an operating skill against KAWA: its sheets, columns, datasources and workflows, and the parameters each run step passes. A plan that does not match is refused, with each mismatch named.
 * **Sheets and datasources** — `scope_filters` declares filters that KAWA applies to every computation on a sheet (every view, widget and query), or, on a datasource, to every sheet built on it. Columns are named by tag. Removing the key clears the scope.
-* **Data editing** — `dsl/access.toml` gives adding rows and removing rows apart, with `add_rows` and `remove_rows`. A file that still says `add_remove_rows` is read as both.
+* **Data editing** — `dsl/access.toml` gives adding rows and removing rows apart, with `add_rows` and `remove_rows`. A file that still says `add_remove_rows` is read as both. Giving one without the other needs a KAWA later than 1.37.5.
 
 **Fixes**
 
-* **Data editing** — with a KAWA that grants adding and removing rows apart, every plan proposed to give the row rights back, and a pull wrote a data editing entry for each datasource. Both are gone.
+* **Data editing** — with a KAWA that grants adding and removing rows apart (later than 1.37.5), every plan proposed to give the row rights back, and a pull wrote a data editing entry for each datasource. Both are gone. With KAWA 1.37.5 and before, use 2.5.12: 2.5.11 breaks data editing there.
 * **Commit** — `kawa commit` leaves alone what was given to an autopilot the tree does not hold, such as one created from Riyu since the last pull. `kawa pull` brings the autopilot and its grants into the tree.
 * **Pull** — a pull keeps the `output` of every workflow that exports one table of a two-table step into a table another workflow also writes. It kept it for one workflow only, and the next commit of the other was refused.
 
