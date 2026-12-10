@@ -9,6 +9,26 @@ kawa version
 
 The versions are listed newest first. Each one lists what a user of the command line can see; internal changes are left out.
 
+## 2.5.11
+
+**Release date:** 10 December 2026
+
+**New**
+
+* **Autopilots** — an autopilot is a kind of the tree, like a sheet or a workflow: `dsl/autopilots/<tag>.toml` holds its operating skill, its schedule, its artifacts, its priority skills, its prompt and its model. `kawa plan`, `commit`, `pull`, `export` and `import` handle it.
+* **Autopilots** — `dsl/access.toml` says what an autopilot reads and writes, and who the autopilot itself is shared with.
+* **Autopilots** — `kawa autopilots runs <tag>` lists the runs of an autopilot, newest first, and `kawa autopilots run <tag> <trace-id>` shows one run with its steps and its report. Both take `--json`.
+* **Autopilots** — `pilot` is the command an autopilot operates an artifact with. It follows the flight plan the operating skill carries (`references/autopilot.toml`): the items to deal with, the steps, the gates to clear before the run closes, the metrics to read and the rules on what is written. It records every call and writes the run's report.
+* **Skills** — `kawa skills register` checks the flight plan of an operating skill against KAWA: its sheets, columns, datasources and workflows, and the parameters each run step passes. A plan that does not match is refused, with each mismatch named.
+* **Sheets and datasources** — `scope_filters` declares filters that KAWA applies to every computation on a sheet (every view, widget and query), or, on a datasource, to every sheet built on it. Columns are named by tag. Removing the key clears the scope.
+* **Data editing** — `dsl/access.toml` gives adding rows and removing rows apart, with `add_rows` and `remove_rows`. A file that still says `add_remove_rows` is read as both.
+
+**Fixes**
+
+* **Data editing** — with a KAWA that grants adding and removing rows apart, every plan proposed to give the row rights back, and a pull wrote a data editing entry for each datasource. Both are gone.
+* **Commit** — `kawa commit` leaves alone what was given to an autopilot the tree does not hold, such as one created from Riyu since the last pull. `kawa pull` brings the autopilot and its grants into the tree.
+* **Pull** — a pull keeps the `output` of every workflow that exports one table of a two-table step into a table another workflow also writes. It kept it for one workflow only, and the next commit of the other was refused.
+
 ## 2.5.10
 
 **Release date:** 3 December 2026
