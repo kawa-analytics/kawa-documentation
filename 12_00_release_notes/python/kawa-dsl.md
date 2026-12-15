@@ -9,6 +9,36 @@ kawa version
 
 The versions are listed newest first. Each one lists what a user of the command line can see; internal changes are left out.
 
+## 2.6.0
+
+**Release date:** 15 December 2026
+
+**Needs KAWA 1.38.0 or later.** With an older KAWA, stay on kawa-dsl 2.5.12 (`pip install kawa-dsl==2.5.12`).
+
+**New**
+
+* **Versions** — KAWA and kawa-dsl check each other when a command connects. A KAWA older than 1.38.0 stops the command with `This KAWA is older than kawa-dsl 2.6.0 needs. Upgrade KAWA, or install kawa-dsl 2.5.12.` A KAWA that needs a later kawa-dsl says which one. No option skips the check.
+* **Access** — `dsl/access.toml` holds one block per entity, `[entities.<tag>]`, with `read`, `run`, `write` and `admin`. An entity with no block is private. `kawa pull` writes the file in blocks.
+* **Access** — `run` says who runs a workflow, loads a datasource or runs an autopilot. Seeing one no longer gives the right to run it.
+* **Access** — `rows` on a datasource says who reads its rows: `"everyone"`, `"nobody"`, or a list of teams and autopilots. Sharing a sheet or a dashboard shows it; the rows go to the readers of the datasource under it.
+* **Access** — a file in the former layout is still read, and keeps what it gave: `read` on a workflow or an autopilot is applied as `run`, a skill it does not list stays read by everyone, an autopilot it does not list stays read and run by everyone. The plan says so in one line, and the next `kawa pull` rewrites the file in blocks.
+* **Datasources** — a column of an editable datasource takes an editing constraint in `columns`: `allowed_values` on a text column, `min` and `max` on an integer or decimal one. `kawa plan` checks them, `kawa commit` sends them, `kawa pull` writes them back.
+* **Views** — one grouping level can be made of several fields: a grouping entry with `fields = ["Country", "Sector"]`, and an optional `separator`, groups a grid, a dashboard table or a workflow compute step on the combination. In a workflow compute step, `kawa plan` refuses two grouping levels and gives the one-level line to write.
+* **Smoke test** — `kawa smoke` proves that a deployed KAWA works end to end: health and versions, login, a datasource and a sheet read back by a query, the readers of its rows, a workflow with a Python step, an artifact and its API. It works in a workspace reserved for it and deletes what it created. `--json` prints one line per step; the exit code is 0 when every step passed.
+* **Artifacts** — `kawa artifact autopilot list`, `runs <tag>`, `run <tag> <traceId>` and `events <tag>` read the runs of an autopilot through the artifact API, as a page does.
+* **Autopilots** — `pilot fail <gate> '<reason>'` closes a gate as failed when its check could not be made or did not hold. The gates after it go on, the run still closes, and its report says what failed. A gate that blocks cannot be failed.
+* **Autopilots** — in a flight plan, a judgement gate can name the sheets its finding is made from: `judgement = { reads = ["payments"] }`. The finding is accepted only after each of them was read.
+* **Autopilots** — a flight plan rule can span rows: `unique_where`, `must_not_exist`, `must_exist_where`, `must_not_exist_where`, and `final`, a value an update never leaves. `unique` now also holds on an update. A `none` gate is cleared while its query finds no row, and is asked again when the run closes.
+* **Autopilots** — `pilot validate --live` also puts each `unique`, `must_not_exist` and `final` rule to a write that breaks it, without writing anything, and names the rules it could not try.
+* **Autopilots** — `pilot start` reads one row of each sheet the flight plan names. A sheet whose rows KAWA refuses stops the run there, in KAWA's words.
+
+**Fixes**
+
+* **Datasources** — `kawa plan` refuses a CSV file that holds a header and no data row, and says what to do: add a row, or declare the columns with their types, in which case the table is created empty. Such a file created a datasource with no column, and its load failed without a reason.
+* **Files** — `kawa files put` keeps a `.zip` or a `.gz` as it was put. A zip was stored as its first CSV and a gz was unpacked.
+* **Data editing** — `kawa patch` sends a number as a number, which a column with `min` or `max` requires.
+* **Autopilots** — `pilot query` and `pilot describe` answer a sheet name the flight plan does not hold with the names it does hold.
+
 ## 2.5.12
 
 **Release date:** 10 December 2026
