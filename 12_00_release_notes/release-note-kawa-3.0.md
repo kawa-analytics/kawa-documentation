@@ -4,12 +4,6 @@
 
 KAWA 3.0 follows KAWA 1.37. From this version, the server, the interface, the workflow engine, the Python runner, `kywy`, `kawa-dsl` and Riyu are released together and carry the same version number. The first version of this line is 3.0.3.
 
-## Before you upgrade
-
-* **Back up the KAWA database.** On its first start, KAWA 3.0 changes how sharing is stored (see 1.1).
-* **Upgrade kawa-dsl with KAWA.** KAWA 3.0 refuses a `kawa-dsl` older than 2.6.0. Install `kawa-dsl` 3.0.3.
-* **Read 1.1.** Sharing a sheet no longer gives its rows, and running has its own level. The upgrade keeps who reads and who runs what exists today.
-
 ## 1. New Features
 
 ### 1.1 Permissions — seeing, running and reading rows are separate
