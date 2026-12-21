@@ -8,6 +8,13 @@ pip install --upgrade kywy
 
 The versions are listed newest first.
 
+## 3.0.3
+
+**Release date:** 21 December 2026
+
+* **Version** — kywy carries the version number of the KAWA it is released with: 3.0.3 follows 0.37.11. The SDK itself is unchanged.
+* **Licence** — kywy is distributed under KAWA's proprietary licence.
+
 ## 0.37.11
 
 **Release date:** 12 November 2026

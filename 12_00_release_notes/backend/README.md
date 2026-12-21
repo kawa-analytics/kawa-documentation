@@ -8,3 +8,4 @@ Release notes of the KAWA platform: the server and all its backend services, rel
 * [Release note - KAWA 1.35](../release-note-kawa-1.35.md)
 * [Release note - KAWA 1.36](../release-note-kawa-1.36.md)
 * [Release note - KAWA 1.37](../release-note-kawa-1.37.md)
+* [Release note - KAWA 3.0](../release-note-kawa-3.0.md)

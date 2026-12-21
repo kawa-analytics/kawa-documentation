@@ -9,15 +9,39 @@ kawa version
 
 The versions are listed newest first. Each one lists what a user of the command line can see; internal changes are left out.
 
+## 3.0.3
+
+**Release date:** 21 December 2026
+
+**Needs KAWA 3.0.** From this version kawa-dsl carries the version number of the KAWA it is released with: 3.0.3 follows 2.6.0. It is distributed under KAWA's proprietary licence; the versions up to 2.6.0 stay under the MIT licence.
+
+**New**
+
+* **Export** — `kawa export --all-data` also puts in the bundle the rows of every table a workflow writes. `kawa import --load-workflow-tables all`, or a list of datasource tags, empties each of those tables in the target and loads the rows of the bundle.
+* **Export** — `kawa export --row-cap none` removes the limit of 100,000 rows per table, and `--row-cap <rows>` sets another one. The default is unchanged, and the warning of a table that is cut names the option.
+* **Seed** — a new command, `kawa seed <bundle> --workspace-id=N --tables=<all|tag,tag>`, puts back the rows of the tables it names and changes nothing else. A table is an editable one or one a workflow writes. It lists the tables with their row counts and asks before it empties them; `--plan-only` stops there.
+* **Train** — `kawa train save --all-data` commits the rows the workflows wrote with the tree, and `kawa train deploy <env> --load-workflow-tables <all|tag,tag>` loads them once the definitions are applied. The plan of the deploy names the tables with their row counts. Without these options no row is touched.
+* **Artifacts** — an export keeps what an app says of a document it created: `kind`, `origin` and `[labels]` in the artifact's file. After an import, the app still finds its documents.
+* **Autopilots** — an autopilot can name the model it runs on, `model_id`, next to its size. A run uses it while the deployment offers it, else the size.
+* **Autopilots** — a flight plan names the artifacts its run reads in `[documents]`, and the run reads each one with `pilot fetch <name>`. A gate waits for that read as it does for a sheet, and the report lists it.
+* **Agent skills** — `build-kawa-artifact` 4.6.5: an app keeps the files its users upload as documents (upload, labels, versions, sharing), and a page shows the history of an autopilot's runs.
+
+**Fixes**
+
+* **Import** — a bundle exported by a kawa-dsl older than 2.6.0 is imported as it is. Where an export step of a script that returns several tables named no `output`, the table is found from the columns of the step.
+* **Sheets** — a sheet on a SQL datasource that reads tables written by workflows of the same commit is created in that commit. The commit stopped with `commit stuck`.
+* **Access** — a block of `dsl/access.toml` whose entity is no longer in the tree is taken out by the plan and by `kawa pull`. Deleting a workflow, or renaming its export, made the plan refuse the file.
+* **Removed** — `kawa sox` is removed. `kawa train` replaces it.
+
 ## 2.6.0
 
 **Release date:** 15 December 2026
 
-**Needs KAWA 1.38.0 or later.** With an older KAWA, stay on kawa-dsl 2.5.12 (`pip install kawa-dsl==2.5.12`).
+**Needs KAWA 3.0 or later.** With an older KAWA, stay on kawa-dsl 2.5.12 (`pip install kawa-dsl==2.5.12`).
 
 **New**
 
-* **Versions** — KAWA and kawa-dsl check each other when a command connects. A KAWA older than 1.38.0 stops the command with `This KAWA is older than kawa-dsl 2.6.0 needs. Upgrade KAWA, or install kawa-dsl 2.5.12.` A KAWA that needs a later kawa-dsl says which one. No option skips the check.
+* **Versions** — KAWA and kawa-dsl check each other when a command connects. A KAWA older than 3.0 stops the command with `This KAWA is older than kawa-dsl 2.6.0 needs. Upgrade KAWA, or install kawa-dsl 2.5.12.` A KAWA that needs a later kawa-dsl says which one. No option skips the check.
 * **Access** — `dsl/access.toml` holds one block per entity, `[entities.<tag>]`, with `read`, `run`, `write` and `admin`. An entity with no block is private. `kawa pull` writes the file in blocks.
 * **Access** — `run` says who runs a workflow, loads a datasource or runs an autopilot. Seeing one no longer gives the right to run it.
 * **Access** — `rows` on a datasource says who reads its rows: `"everyone"`, `"nobody"`, or a list of teams and autopilots. Sharing a sheet or a dashboard shows it; the rows go to the readers of the datasource under it.

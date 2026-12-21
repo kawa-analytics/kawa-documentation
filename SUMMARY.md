@@ -69,6 +69,7 @@
     * [Release note - KAWA 1.35](12_00_release_notes/release-note-kawa-1.35.md)
     * [Release note - KAWA 1.36](12_00_release_notes/release-note-kawa-1.36.md)
     * [Release note - KAWA 1.37](12_00_release_notes/release-note-kawa-1.37.md)
+    * [Release note - KAWA 3.0](12_00_release_notes/release-note-kawa-3.0.md)
   * [Python](12_00_release_notes/python/README.md)
     * [kywy](12_00_release_notes/python/kywy.md)
     * [kawa-dsl](12_00_release_notes/python/kawa-dsl.md)
