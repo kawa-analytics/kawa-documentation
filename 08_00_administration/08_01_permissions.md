@@ -194,7 +194,7 @@ Enable the actions you want to allow, then click **Apply** to save. **Apply** st
 
 > **Warning:** These actions are performed by unauthenticated users. Only enable the actions you are comfortable exposing anonymously.
 
-Only workspace administrators who have the permission to configure anonymous access can change these settings. For everyone else the toggles and **Apply** are disabled (read-only).
+Only users who have the **Manage workspace settings** workspace permission, and KAWA administrators, can change these settings. For everyone else the toggles and **Apply** are disabled (read-only).
 
 If the environment exposes no anonymous actions, the tab shows: _"No anonymous actions are available in this environment."_
 
@@ -213,7 +213,7 @@ Teams are configured in **Settings → Members**, on the **Teams** tab. You can 
 There are two types of teams:
 
 * Sharing teams: Those teams are mainly used to share objects between users.
-* Security teams: They work exactly as sharing teams with an additional property: a `security name`. Those are used in row level security and column security configuration policies.
+* Security teams: used like sharing teams, but they also have a `security name` and no team administrators. They are used in row level security and column security policies.
 
 To create a team, click **+ Team** and choose **Sharing team** or **Security team**. For a security team, the dialog also asks for a **Security Team name**, with this note: "Security name will be used in row level security rules and cannot be changed after creation."
 
@@ -388,7 +388,7 @@ Data providers are not shared with named people or teams. Instead, a provider ca
 
 Reports (dashboards) are shared with the **Share report** dialog, in the same way as sheets and data sources. The GUI calls dashboards **Reports**. All the widgets of the dashboards follow the dashboard sharing policies and publications.
 
-It means that the **Publish** and revert buttons on the dashboard will affect all views of the dashboards automatically.
+It means that the **Publish** and revert buttons on the dashboard will affect all views of the dashboards automatically. These buttons appear once the report is shared.
 
 <div data-with-frame="true"><img src="../.gitbook/assets/publish_dashboard.png" alt=""></div>
 

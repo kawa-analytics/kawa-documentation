@@ -78,7 +78,11 @@ This type of data source behaves like a normal data source. It can be connected 
 
 Access Tables require the 'Manage Access DataSource, Row Level Security and Column Security' to be created.
 
-In addition to the normal data source configuration, Access Tables require its creator to explicitly designate which column contains a user identifier (which can be user ids or security team `security names`).
+In addition to the normal data source configuration, Access Tables require its creator to explicitly designate which column contains a user identifier. Under **Current user is identified by**, set **User identifier** to one of these:
+
+* **User id**: The unique id of the user in KAWA, usually their email address. Do not use the **User id** shown in **Settings → User Profile**: it is a different, internal id, and it does not match any user here.
+* **User perimeter**: The name of the user's current perimeter. A perimeter is a named group of users. A user can belong to several perimeters, and selects the current one in **Settings → User Profile**. A user with no perimeter selected is identified only by the `#MATCH_MANY_TOKEN#` rows.
+* **User security teams**: The `security names` of all the security teams the user belongs to.
 
 #### b. Security Rules
 
@@ -125,7 +129,7 @@ _fig1: Access Table:_
 | User Id          | Segment              |
 | ---------------- | -------------------- |
 | bruce@wayne.com  | Consumer             |
-| bruce@wayne.com  | Enterprises          |
+| bruce@wayne.com  | Corporate            |
 | lucius@wayne.com | `#MATCH_MANY_TOKEN#` |
 
 User id column is the user identifier: The user id (not the team name)
@@ -135,7 +139,7 @@ _fig2: Data source to secure:_
 | profit | category    |
 | ------ | ----------- |
 | 12     | Consumer    |
-| 34     | Enterprises |
+| 34     | Corporate   |
 | 56     | R\&D        |
 
 _Default readers_:
@@ -157,14 +161,14 @@ _Result_:
 | profit | category    |
 | ------ | ----------- |
 | 12     | Consumer    |
-| 34     | Enterprises |
+| 34     | Corporate   |
 
 * User lucius@wayne.com will see the entire data source (`#MATCH_MANY_TOKEN#` is applied):
 
 | profit | category    |
 | ------ | ----------- |
 | 12     | Consumer    |
-| 34     | Enterprises |
+| 34     | Corporate   |
 | 56     | R\&D        |
 
 * All other users will be denied access to the rows of the data source (they are not in the access table, so the default readers apply: Nobody)
