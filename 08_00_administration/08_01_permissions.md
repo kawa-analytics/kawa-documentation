@@ -211,29 +211,81 @@ When adding members to teams, you can designate them as team administrators. Tea
 
 ## 2. Sharing
 
-The main assets of KAWA can be shared across the workspace to which they belong. Sharing allows to set up publishing and collaborating flows between members of the KAWA workspaces.
+The main assets of KAWA can be shared with other members of the workspace they belong to: sheets and their views, data sources, dashboards, applications, workflows, artifacts, AI agents and skills.
 
-No information contained in Sheets or Dashboards is confidential, those are mere configuration objects. The security in KAWA only stems from two sources:
+> **Important:** Entities cannot be shared across workspaces.
 
-* Workspace isolation
-* Data ROW and COLUMN level security.
+Three separate questions decide what a person can do:
 
-All entities consuming the data (Sheets, Dashboards, Python computations) are without exception subject to the configured RLS and CLS policies.
+* **Who sees and edits an entity?** Its sharing, set in the **Share** dialog.
+* **Who runs it?** Also its sharing: the **Runner** level or above. This applies to workflows, data sources and AI agents.
+* **Who reads the rows?** The data source: its [default readers and row security rules](#id-2.2-sharing-data-sources). Sharing a sheet or a dashboard shows it, but does not give access to its rows.
 
-> **Important:** Entities can not be shared across workspaces.
+#### a. Sharing an entity
 
-**Sharing options**:
+1. Open the entity and click **Share** at the top right, or choose **Share** in its action menu. The button shows a lock while the entity is private, and a people icon once it is shared.
+2. In **Teams and users with access**, open the list and pick people, AI agents or teams. You can search by name or email, and filter the list by kind.
+3. Click **Add**. Everyone you add starts as a **Viewer**.
+4. Choose an access level for each row. Use the bin icon to remove someone.
+5. Set **General access**, which applies to everyone in the workspace.
+6. Click **Apply**. Nothing is saved before that.
 
-Entities can be shared with individual users, with particular teams, or with all the users who can access the workspace. When sharing an entity:
+The list offers the members of the workspace. Someone who left the workspace but still has access stays in the dialog, with the warning "No longer a member of this workspace".
 
-* Set a general access policy:
-  * RESTRICTED means users of the workspace cannot access the entity
-  * VIEWER means that users of the workspace can access the entity but cannot publish any change on it
-  * EDITOR means that all the users of the workspace can publish changes on the entity
-* Set a per user access policy: the same VIEWER / EDITOR levels apply, chosen per individual.
-* Set a per team access policy: the same levels apply.
+<div data-with-frame="true"><img src="../.gitbook/assets/share_dialog.png" alt=""></div>
 
-> **Important:** A user affected by more than one policy will benefit from the higher available access. If a user is targeted by RESTRICTED, VIEWER and EDITOR simultaneously (through different teams, a direct user share, or the general access policy), they will have the EDITOR policy on that entity.
+#### b. Access levels
+
+Each level includes everything the level before it allows.
+
+| Level      | What it allows                                                       | Available on                            |
+| ---------- | -------------------------------------------------------------------- | --------------------------------------- |
+| **Viewer** | View the entity                                                      | All entities                            |
+| **Runner** | Viewer, plus run a workflow or an AI agent, or load a data source    | Workflows, data sources, AI agents only |
+| **Editor** | Runner (where it exists) or Viewer, plus edit                        | All entities                            |
+| **Admin**  | Editor, plus manage access: add or remove people, change their level | All entities, named people and teams only |
+
+> **Important:** Viewing does not allow running. To run a workflow, a user needs the **Runner** level or above on the workflow and on every sub-workflow it calls, and the **Run workflows** workspace permission.
+
+#### c. General access
+
+| General access | Who gets access                                                                        |
+| -------------- | -------------------------------------------------------------------------------------- |
+| **Restricted** | Only the people and teams added to the entity                                          |
+| **Viewer**     | Anyone in the workspace can view                                                       |
+| **Runner**     | Anyone in the workspace can view and run (workflows, data sources and AI agents only)  |
+| **Editor**     | Anyone in the workspace can view and edit, and run where the entity can be run         |
+
+General access never gives the **Admin** level.
+
+> **Important:** When several of these apply to the same user (directly, through teams, or through general access), the highest level wins.
+
+An entity with **Restricted** general access and nobody added is private: only its owner and KAWA administrators can access it.
+
+#### d. Who can share
+
+To change the sharing of an entity, you must:
+
+* be its owner, or have the **Admin** level on it, **and**
+* have the matching workspace permission:
+
+| Entity                | Workspace permission                 |
+| --------------------- | ------------------------------------ |
+| Sheets                | Ability to share sheets              |
+| Dashboards            | Ability to share reports             |
+| Applications          | Ability to share applications        |
+| Data sources          | Ability to share data sources        |
+| Workflows             | Manage workflows                     |
+| Artifacts and skills  | Manage artifacts                     |
+| AI agents             | Manage AI agents                     |
+
+Otherwise the dialog opens read-only, with a message that you do not have the permission.
+
+KAWA administrators can share any entity, except those owned by an Explorer. Explorers cannot share.
+
+> **Important:** Only the owner or a KAWA administrator can make a shared dashboard or application private. For anyone else with the **Admin** level, **Apply** stays disabled and the dialog says "Only the owner can make this report private." (or "application").
+
+A delegate can share the delegator's entities as their owner. See [User delegation](08_04_user_delegation.md).
 
 ### 2.1 Sharing Sheets and Views
 
@@ -241,90 +293,155 @@ A Sheet contains multiple views, such as charts, grids and pivot tables. They al
 
 #### a. Sheets and Views
 
-A sheet can be shared in Read or Write mode with other users or teams of the workspace.
+Click **Share** at the top right of the sheet.
 
-Within a sheet, views can be shared or private. When a view is shared, it inherits the sharing mode (Read or Write) from its parent sheet.
+<div data-with-frame="true"><img src="../.gitbook/assets/sharing_button.png" alt="Share button at the top right of a sheet"></div>
 
-If a sheet is shared with TeamA for Write, then all the shared views within that sheet will be editable by members of TeamA.
+The **Share sheet** dialog sets who has access to the sheet, and which of its views are shared. Each view has its own switch, and **Select all views** changes them all at once.
 
-In order to configure sharing parameters for a sheet, use the icon at the top right.
+<div data-with-frame="true"><img src="../.gitbook/assets/share_sheet.png" alt="Share sheet dialog with the list of views"></div>
 
-<div data-with-frame="true"><img src="../.gitbook/assets/sharing_button.png" alt=""></div>
+* A shared view follows the access of its sheet: if a team has the **Editor** level on the sheet, its members can edit all of the shared views.
+* The default view is always shared when the sheet is shared.
+* Only the owner of a view, or a KAWA administrator, can change whether it is shared. For anyone else the switch is disabled, even for the owner of the sheet, with the hint "Only the owner of this view can change its sharing."
 
-<div data-with-frame="true"><img src="../.gitbook/assets/share_sheet.png" alt=""></div>
+You can also share a single view from its own menu, with **Share view** and **Unshare view**. To share a view this way, you also need edit access to the sheet.
 
-> **Information:** You can also individually share views, either from the sheet sharing parameters, or from the option menu within each individual view.
+**Publishing changes to a shared view**
 
-**Note about views:**
+Changes you make to a shared view stay yours until they are published. A control on the view lets you:
 
-When views are shared, a control becomes available on them. It lets users rollback to the latest published version, publish a new version (if the user has write permission on the view) or save the view as a new object.
+* revert to the last published version,
+* **Publish** your version for everyone, if you can edit the view,
+* **Save as** a new view, if you cannot.
 
 #### b. Columns: Formulas, Links, Mappings, Python
 
-Within sheets, you can share your columns:
+Within sheets, you can share the columns you created:
 
 * Formulas,
 * Mappings,
 * Linked columns,
 * Python columns.
 
-This can be done through the sheet model, using the shared checkbox.
+Open the sheet model, select the column and turn on **Shared with viewers**. You must own the column and have edit access to the sheet.
 
-Sharing columns will make them available to all users accessing the sheet. They will be able to use those shared columns within their own formulas, and add them to their views - grids, pivots and charts.
+Shared columns are available to all users of the sheet. They can use them in their own formulas, and add them to their views. A column that is not shared is visible only to you. Columns that come from a data source are always shared.
 
-<div data-with-frame="true"><img src="../.gitbook/assets/sheet_model.png" alt=""></div>
+<!-- TODO screenshot (replace sheet_model.png): the current image shows the old "Shared" checkbox column. New one: sheet model with the Visibility column and the column details open on "Shared with viewers". -->
+
+<div data-with-frame="true"><img src="../.gitbook/assets/sheet_model.png" alt="Sheet model"></div>
 
 ### 2.2 Sharing Data Sources
 
 #### a. Data Sources
 
-Data Sources can be shared like sheets, within the application.
+Data sources are shared with the **Share data source** dialog. The sharing decides who sees the data source, who can load it (**Runner**) and who can configure it (**Editor**). It does not decide who reads its rows or who changes its data.
 
-> **Important:** If a data source is shared with some users, those users might **NOT** see it if the row level security (RLS) configuration is set to **DENY ALL**. Make sure to either upload some specific RLS rules or set the general access to **ALLOW ALL**.
+**Who reads the rows**
 
-When a data source is shared with writing permissions, users can configure them and manually override data.
+Open **Permissions → Row security** on the data source and set **Default readers**:
 
-In order for a user to be able to configure row level and column security on a data sources, two conditions must be met:
+* **Everyone in the workspace**
+* **Nobody**
+* **Teams and people**: only those you name
 
-* The user must be able to edit the data source (shared with writing permissions)
-* The user must have the `Manage Data Source Security` flag enabled.
+The same choice is offered in **Access Control** when you create a data source. There, **Teams and people** is shown only to users who have the workspace permission to manage row level and column security. Without it, choose **Everyone in the workspace** or **Nobody**; as the owner, you can name teams and people on the **Row security** tab once the data source is created.
+
+Default readers apply when no row security rule is active, or when the user is not included in any rule. See [Security](08_02_security.md#c.-default-readers).
+
+> **Important:** Sharing a data source, or changing its sharing later, does not change who reads its rows. A user who can open a view but is not a reader sees "No data to show: you are not among the readers of the rows of this data source."
+
+The owner of the data source can change its default readers. Other users need edit access to the data source and the workspace permission to manage row level and column security.
+
+<div data-with-frame="true"><img src="../.gitbook/assets/row_security.png" alt="Sheet model"></div>
+
+**Who changes the data**
+
+The **Editor** level alone does not let a user change the data. Rights to edit cells, add or remove rows and add columns come from **Permissions → Edition rules**. The owner and KAWA administrators do not need a rule.
+
+<div data-with-frame="true"><img src="../.gitbook/assets/edition_rules.png" alt="Sheet model"></div>
 
 #### b. Data Providers
 
-Data providers are databases or external APIs to which KAWA is connected to import data. When a data provider is restricted, only users with the `Access restricted data and restricted data providers` flag can access them to create new data sources.
+Data providers are databases or external APIs to which KAWA is connected to import data. They are not shared with named people or teams. Instead, a provider can be restricted with **Data provider is restricted**: only users with the workspace permission to access restricted data providers can then use it.
 
-<div data-with-frame="true"><img src="../.gitbook/assets/restricted_provider.png" alt=""></div>
+<div data-with-frame="true"><img src="../.gitbook/assets/restricted_provider.png" alt="Data provider is restricted option"></div>
 
 ### 2.3 Sharing Dashboards
 
 Dashboards can be shared in the UI, in the same way as sheets and data sources. All the widgets of the dashboards follow the dashboard sharing policies and publications.
 
-It means that the PUBLISH and ROLLBACK buttons on the dashboard will affect all views of the dashboards automatically.
+It means that the **Publish** and revert buttons on the dashboard will affect all views of the dashboards automatically.
 
-<div data-with-frame="true"><img src="../.gitbook/assets/publish_dashboard.png" alt=""></div>
+<div data-with-frame="true"><img src="../.gitbook/assets/publish_dashboard.png" alt="Publish and revert buttons on a dashboard"></div>
 
-When sheets are used in shared dashboards, modifying elements of their model (like formulas for example), will result in a warning for the users:
+KAWA can warn users who change the model of a sheet (a formula, for example) that is used in shared dashboards or applications. This check is off by default and is turned on by the administrator of the KAWA server, with `KAWA_CHECK_IMPACT_OF_MODEL_CHANGE`.
 
-<div data-with-frame="true"><img src="../.gitbook/assets/impact.png" alt=""></div>
+<div data-with-frame="true"><img src="../.gitbook/assets/impact.png" alt="Confirmation of a change that impacts a dashboard"></div>
 
 ### 2.4 Sharing Apps
 
-Applications can be shared in the UI, in the same way as sheets and data sources. All the pages of the apps follow the zpp sharing policies and publications.
+Click **Share** in the application (**Manage sharing** once it is shared) to open the **Share application** dialog. The views and dashboards of the application are shared, or made private, together with it, and its dashboards get the same access as the application.
 
-It means that the PUBLISH and ROLLBACK buttons on the app will affect all pages (views, dashboards) of the app automatically.
+The **Publish** and revert buttons act on the application as a whole.
 
-<div data-with-frame="true"><img src="../.gitbook/assets/share_app.png" alt=""></div>
+<!-- TODO screenshot (replace share_app.png): the current image shows "Teams with access" and "Only added teams can access". -->
 
-When sheets are used in shared apps, modifying elements of their model (like formulas for example), will result in a warning for the users.
+<div data-with-frame="true"><img src="../.gitbook/assets/share_app.png" alt="Share application dialog"></div>
 
 ### 2.5 Sharing Workflows
 
-Workflows can be shared in the workspace in the same way as the other entities.
+Workflows are shared with the **Share workflow** dialog:
 
-If a user does not have the required permission on a sheet that is used in a workflow, they cannot modify elements of their model. In this case the workflow editor will show an error, and the update of the view will not be applied until a user with the appropriate permissions modifies the workflow or grants the missing access.
+* **Runner**: can run the workflow, but not change it
+* **Editor**: can also change the workflow
 
-<div data-with-frame="true"><img src="../.gitbook/assets/impact_w.png" alt=""></div>
+**Running a workflow**
+
+A user with the **Runner** level can run the workflow even if the sheets and data sources it reads are not shared with them. Row security still applies: the workflow reads only the rows the user is allowed to see.
+
+> **Important:** Share a workflow with the **Runner** level only with people who are allowed to see the data it loads.
+
+**Editing a workflow**
+
+To change a view inside a workflow, an editor also needs the required permission on the sheet that the view uses. Without it, the workflow editor shows "Last view update was not successful." and the change is not applied.
+
+<div data-with-frame="true"><img src="../.gitbook/assets/impact_w.png" alt="Last view update was not successful"></div>
 
 ### 2.6 Sharing Artifacts
 
-Artifacts can be shared in the workspace in the same way as the other entities. Use the **Share** action on an artifact to open the **Share artifact** dialog, add the teams and/or users who should have access, and set the general access policy.
+Artifacts are shared with the **Share artifact** dialog.
+
+When the artifact is an application, it may use other entities, such as data sources, workflows and skills. The dialog then has a section, **What the app needs**, which checks whether the people you share with can use them:
+
+1. Add people or teams, or change the general access. KAWA checks what they are missing and shows how many items need changes, for example **2 of 6 need changes**. If nothing is missing, it reads **Everything the app uses already works for them**, and **Show items** lists what was checked.
+2. Click **Review** to see each change it proposes: share an entity for viewing or running (**Run access**), let the audience read the rows of a data source, or allow them to edit its data. Items that need nothing are listed under **Already works**.
+3. Tick the changes you want, or use **Select all**. Changes that you are not allowed to make have to be made by someone else.
+4. Click **Share and apply**. The button shows the number of changes, for example **Share and apply 2 changes**. With no change ticked, it reads **Share**.
+
+<div data-with-frame="true"><figure><img src="../.gitbook/assets/share_artifact_what_the_app_needs.png" alt="Share artifact dialog with the What the app needs section and the Review button"><figcaption></figcaption></figure></div>
+
+<div data-with-frame="true"><figure><img src="../.gitbook/assets/share_artifact_review_ticked.png" alt="Review page with one of two changes ticked"><figcaption></figcaption></figure></div>
+
+If the application uses a workflow whose playbook names skills, these skills are also dependencies of the application. They are checked in **What the app needs** and listed on the **Review** page, with the skill icon and the hint **Skill**. The people you share with need to be able to view them.
+
+<div data-with-frame="true"><figure><img src="../.gitbook/assets/share_artifact_review_skills.png" alt="Review page listing four skills under Already works"><figcaption></figcaption></figure></div>
+
+Making the artifact private later does not undo these changes.
+
+If people with access to the application still lack something, a badge on its **Share** button shows how many items need changes.
+
+{% hint style="info" %}
+**What the app needs** is part of the **Share artifact** dialog only. Applications made in the **Applications** section are shared with the **Share application** dialog, which does not check dependencies.
+{% end hint %}
+
+
+### 2.7 Sharing AI agents, skills and Python tools
+
+* **AI agents** use the **Share agent** dialog, which has the **Runner** level. A new agent is created with **General access** set to **Viewer**: everyone in the workspace can view it, but not run it. To let others run it, give them the **Runner** level.
+* **Skills** use the **Share skill** dialog. A new skill is created with **General access** set to **Viewer**: everyone in the workspace can view it.
+* **Python tools** are always available to the whole workspace. Their sharing can be viewed but not changed.
+
+<div data-with-frame="true"><figure><img src="../.gitbook/assets/share_agent.png" alt="Share agent dialog"><figcaption></figcaption></figure></div>
+

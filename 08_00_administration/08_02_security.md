@@ -82,7 +82,9 @@ In addition to the normal data source configuration, Access Tables require its c
 
 Security rules allow to define how a Security Mapping will be applied to a data source to secure it.
 
-<div data-with-frame="true"><img src="../.gitbook/assets/rls_rule.png" alt=""></div>
+<!-- TODO screenshot (replace rls_rule.png): the current image shows the old rule dialog, with "Rule for missing user" set to "Allow all". New one: Permissions > Row security > Create rule, with "Rule for missing user" on its default, "Deny all". -->
+
+<div data-with-frame="true"><img src="../.gitbook/assets/rls_rule.png" alt="Row security rule dialog"></div>
 
 Section by section on the above screenshot:
 
@@ -90,15 +92,29 @@ Section by section on the above screenshot:
 * Section 2: The access table to use for that rule
 * Section 3: The data source whose access we want to restrict
 * Section 4: The dimension to secure (Above: we are securing `Segment` in the orders data source, matching it against the `segment` column in the security mapping)
-* Section 5: Defines what to do for users who are not present (directly or through a team) in the Security Mapping.
+* **Rule for missing user**: Defines what to do for users who are not present (directly or through a team) in the Security Mapping: **Allow all** or **Deny all** (the default). It is used only when at least one other rule includes the user (see [Default readers](#c.-default-readers)).
 
-#### c. Global rule
+#### c. Default readers
 
-The global rule of a data source is applied for a given user in case NO RLS rule applies for that user. It can be either: ALLOW ALL or DENY ALL.
+The default readers of a data source are the users who read all its rows when no row security rule is active, or when the user is not included in any rule. Open **Permissions → Row security** on the data source and set **Default readers**:
 
-<div data-with-frame="true"><img src="../.gitbook/assets/global_rule.png" alt=""></div>
+* **Everyone in the workspace**
+* **Nobody**
+* **Teams and people**: only those you name
 
-If at least one rule applies the user, then the Rule for missing user in each rule applies (Section 5 above)
+The same choice is offered in **Access Control** when you create a data source. There, **Teams and people** is shown only to users who have the workspace permission to manage row level and column security. Without it, choose **Everyone in the workspace** or **Nobody**; as the owner, you can name teams and people on the **Row security** tab once the data source is created.
+
+A user who is not included in any rule and is not a default reader gets no rows. A view on the data source then says "No data to show: you are not among the readers of the rows of this data source."
+
+<!-- TODO screenshot (replace global_rule.png): the current image shows "Default access applied: Allow all access" and the old tabs. New one: data source, Permissions > Row security, with "Default readers" and "Access to records allowed by". -->
+
+<div data-with-frame="true"><img src="../.gitbook/assets/global_rule.png" alt="Row security tab of a data source"></div>
+
+<!-- TODO screenshot (new): the "Default readers" dialog open on "Teams and people". -->
+
+If at least one rule includes the user, the default readers are not used. Each rule that does not include the user applies its own **Rule for missing user**.
+
+> **Important:** Sharing a data source, or changing its sharing later, does not change its default readers. See [Sharing Data Sources](08_01_permissions.md#id-2.2-sharing-data-sources).
 
 #### d. Example
 
@@ -112,7 +128,7 @@ _fig1: Access Table:_
 
 User id column is the user identifier: The user id (not the team name)
 
-_fig2: ata source to secure:_
+_fig2: Data source to secure:_
 
 | profit | category    |
 | ------ | ----------- |
@@ -120,9 +136,9 @@ _fig2: ata source to secure:_
 | 34     | Enterprises |
 | 56     | R\&D        |
 
-_Global Rule_:
+_Default readers_:
 
-The Global rule is set to Deny All.
+The default readers are set to **Nobody**.
 
 _Rule_:
 
@@ -130,7 +146,7 @@ _Rule_:
 * Section 2: The Access Table in fig1
 * Section 3: The Data Source in fig2
 * Section 4: The `category` of the data source will be paired with the `Segment` of the access table.
-* Section 5: Deny All for users that are not in the access table.
+* **Rule for missing user**: **Deny all**, the default. It has no effect in this example: this is the only rule, so a user who is not in the access table is not included in any rule, and the default readers decide.
 
 _Result_:
 
@@ -149,4 +165,4 @@ _Result_:
 | 34     | Enterprises |
 | 56     | R\&D        |
 
-* All other users will be denied access to the data source (Global rule applies)
+* All other users will be denied access to the rows of the data source (they are not in the access table, so the default readers apply: Nobody)
