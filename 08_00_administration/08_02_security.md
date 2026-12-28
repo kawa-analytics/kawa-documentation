@@ -16,15 +16,17 @@ Column level associates to one column in a data source a set of rules to limit a
 
 > **Important:** If one of the below condition is matched, the user will **BYPASS** the column level security and see the entire dataset regardless of what is configured: User OWNS the data source, User is an application ADMIN, or User has the `Data administrator` workspace flag.
 
-A rule targets a given Audience (Teams or individual users), and has a particular action:
+A rule targets a given Audience (Teams or individual users), and has a particular condition:
 
-* Completely hides the column
-* Obfuscate the column's values (one way hash that makes the value impossible to read but preserves the repartition)
-* Keeps the value unaltered
+* **No restriction**: Keeps the values unaltered
+* **Hide the values**: The column is shown without its values
+* **Encrypt the values**: One way hash that makes the values impossible to read but preserves the repartition
+
+**Rule for other user** defines what applies to the users that no condition names. The default is **No restriction**.
 
 If a user is targeted by more than one rule, the most restrictive applies.
 
-`HIDES is more restrictive than OBFUSCATES is more restrictive than SHOW`
+`Hide the values is more restrictive than Encrypt the values is more restrictive than No restriction`
 
 <div data-with-frame="true"><img src="../.gitbook/assets/column_level_security.png" alt=""></div>
 
@@ -82,9 +84,7 @@ In addition to the normal data source configuration, Access Tables require its c
 
 Security rules allow to define how a Security Mapping will be applied to a data source to secure it.
 
-<!-- TODO screenshot (replace rls_rule.png): the current image shows the old rule dialog, with "Rule for missing user" set to "Allow all". New one: Permissions > Row security > Create rule, with "Rule for missing user" on its default, "Deny all". -->
-
-<div data-with-frame="true"><img src="../.gitbook/assets/rls_rule.png" alt="Row security rule dialog"></div>
+<div data-with-frame="true"><img src="../.gitbook/assets/rls_rule.png" alt=""></div>
 
 Section by section on the above screenshot:
 
@@ -106,13 +106,15 @@ The same choice is offered in **Access Control** when you create a data source. 
 
 A user who is not included in any rule and is not a default reader gets no rows. A view on the data source then says "No data to show: you are not among the readers of the rows of this data source."
 
-<!-- TODO screenshot (replace global_rule.png): the current image shows "Default access applied: Allow all access" and the old tabs. New one: data source, Permissions > Row security, with "Default readers" and "Access to records allowed by". -->
+<div data-with-frame="true"><img src="../.gitbook/assets/global_rule.png" alt=""></div>
 
-<div data-with-frame="true"><img src="../.gitbook/assets/global_rule.png" alt="Row security tab of a data source"></div>
-
-<!-- TODO screenshot (new): the "Default readers" dialog open on "Teams and people". -->
+<div data-with-frame="true"><img src="../.gitbook/assets/default_readers.png" alt=""></div>
 
 If at least one rule includes the user, the default readers are not used. Each rule that does not include the user applies its own **Rule for missing user**.
+
+When several rules include the user, **Access to records allowed by** decides how they combine: **Every rule** (the default) shows only the rows that every rule allows; **At least one rule** shows the rows that any of them allows.
+
+<div data-with-frame="true"><img src="../.gitbook/assets/access_to_records.png" alt=""></div>
 
 > **Important:** Sharing a data source, or changing its sharing later, does not change its default readers. See [Sharing Data Sources](08_01_permissions.md#id-2.2-sharing-data-sources).
 

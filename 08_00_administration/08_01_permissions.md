@@ -22,7 +22,7 @@ When using KAWA internal authentication mechanism, the following page will be sh
 
 <div data-with-frame="true"><img src="../.gitbook/assets/login_page.png" alt=""></div>
 
-> **Important:** Note that the "Register in KAWA Analytics" section can be turned off if you do not wish users to sign up by themselves. The feature flag name is: `user-sign-up`.
+> **Important:** Note that the "Register to Kawa analytics" section can be turned off if you do not wish users to sign up by themselves. The feature flag name is: `user-sign-up`.
 
 > **Important:** If you want to allow users to sign up, you need to configure SMTP support
 
@@ -48,9 +48,9 @@ Please refer to this repository: https://github.com/kawa-analytics/kywy-document
 
 #### a. The user roles
 
-There are 3 global roles in KAWA. Each user has one role that is valid for the entire application.
+There are 4 global roles in KAWA. Each user has one role that is valid for the entire application. The GUI shows it as **Admin**, **Builder** or **Explorer**.
 
-Each time a new user is added in KAWA, they will get the _REGULAR USER_ role.
+By default, a new user gets the _BUILDER_ role. With SSO, the role can also come from the configuration of the identity provider.
 
 **ADMINISTRATORS**
 
@@ -64,33 +64,38 @@ They can access all data bypassing all the row level and column level security.
 
 **SETUP ADMINISTRATORS**
 
-There is only one such user for the entire KAWA platform. This user has all the privileges of ADMINISTRATORS. It can never be disabled, deleted or switched to another user role.
+There is only one such user for the entire KAWA platform. The GUI also shows this role as **Admin**. This user has all the privileges of ADMINISTRATORS. It can never be disabled, deleted or switched to another user role.
 
-**REGULAR USERS**
+**BUILDERS** (regular users)
 
-Most of the users should have this role. It allows them to benefit from all the features of the platform.
+Most of the users should have this role. It allows them to benefit from all the features of the platform, within their workspace permissions.
+
+**EXPLORERS**
+
+Explorers consult what is shared with them, and can keep their own private views, dashboards and applications. They cannot share entities. In a workspace, they can only be given the **Execution** permissions: the other permissions are greyed out.
 
 #### b. The restricted data source types
 
-There are 7 data source types in KAWA:
+Administrators can restrict these data source types:
 
 * **USER FILES**: To create data sources of that type, users can upload CSV files from the GUI.
 * **EXTERNAL SYSTEMS**: This type of data source is created by connecting to an external system directly from the GUI: Database, API, etc...
 * **KYWY** (Python client): This corresponds to data sources created from the Python client using the data loader.
 * **LIVE CONNECT**: Live connections are created by querying tables or views that are stored in the main data warehouse, without ETL or synchronization.
 * **PYTHON ETL**: This type of data source is created by scheduling a Python script decorated by the `@kawa_tool` decorator.
-* **FROM SCRATCH**: This allows users to create data sources directly in the GUI and edit the values manually, like Excel.
+* **FROM SCRATCH**: This allows users to create data sources directly in the GUI and edit the values manually, like Excel. The GUI calls them input tables (**Create input table**).
 * **TRANSFORMATIONS**: Those are created by materializing existing views into new warehouse tables.
+* **TIME SERIES**: Those are created from an existing data source that has at least two primary keys, one of which is a date.
 
-Each user (_Regular users_) can only create data sources of a type that was not explicitly restricted by administrators.
+Each user (except administrators) can only create data sources of a type that was not explicitly restricted by administrators.
 
 This allows administrators to control what the various users can load into the platform.
 
-In the GUI, when users create a data source, the types they are allowed to work with are shown here:
+In the GUI, when users create a data source, the **+ Data source** menu shows only the types they are allowed to work with: **Upload a file**, **Connect to an external system**, **Create input table** and **Load with Python**.
 
 <div data-with-frame="true"><img src="../.gitbook/assets/datasource_types.png" alt=""></div>
 
-> **Important:** by default, users will not have access to the **LIVE CONNECT** data type.
+> **Important:** by default, users will not have access to the **LIVE CONNECT** data type. The menu shows **Live connection** only to users who have access to it.
 
 #### **c. The overall permissions**
 
@@ -113,10 +118,10 @@ In each workspace, users benefit from a set of permissions, organised into three
 
 **Share and Write:**
 
-* Share sheets and views
-* Share data sources
-* Share reports
-* Share applications
+* Ability to share sheets
+* Ability to share data sources
+* Ability to share reports
+* Ability to share applications
 * Manage artifacts
 * Manage AI agents
 * Manage Python tools
@@ -125,7 +130,7 @@ In each workspace, users benefit from a set of permissions, organised into three
 
 **Execution:**
 
-* Run Python scripts
+* Run python scripts
 * Run workflows
 
 **Admin (danger zone):**
@@ -140,7 +145,7 @@ These permissions grant direct or indirect access to all data and are grouped in
 * Manage workspace settings
 * Export the whole workspace (every entity, shared or not) for a release train
 
-The member list can be searched and filtered by role.
+The member list can be searched, and it has two filters: **All / Users / Agents**, because AI agents also get workspace permissions, and **All roles / Builder / Explorer**. The role filter lists only the roles present in the workspace, so it can also show **Admin**.
 
 <div data-with-frame="true"><figure><img src="../.gitbook/assets/manage_workspace_permissions.png" alt=""><figcaption></figcaption></figure></div>
 
@@ -154,7 +159,7 @@ Anonymous access controls which actions can be performed anonymously — by unau
 
 > Choose which actions anonymous artifacts are allowed to perform in this workspace. Any action left off is disallowed.
 
-Each available action has its own toggle. Actions are grouped into four categories:
+Each available action has its own toggle. Actions are grouped into five categories:
 
 **Read** — Actions that read data, status or definitions.
 
@@ -179,6 +184,12 @@ Each available action has its own toggle. Actions are grouped into four categori
 
 * Generate by AI
 
+**Other** — Additional actions available in this environment.
+
+* Get schema
+
+The actions under **Other** depend on the environment.
+
 Enable the actions you want to allow, then click **Apply** to save. **Apply** stays disabled until you make a change, and saving closes the settings dialog.
 
 > **Warning:** These actions are performed by unauthenticated users. Only enable the actions you are comfortable exposing anonymously.
@@ -187,7 +198,7 @@ Only workspace administrators who have the permission to configure anonymous acc
 
 If the environment exposes no anonymous actions, the tab shows: _"No anonymous actions are available in this environment."_
 
-<div data-with-frame="true"><figure><img src="../.gitbook/assets/anonymous_access.png" alt=""><figcaption></figcaption></figure></div>
+<div data-with-frame="true"><figure><img src="../.gitbook/assets/anonymous_access_3_0.png" alt=""><figcaption></figcaption></figure></div>
 
 ### 1.4 Teams
 
@@ -195,7 +206,7 @@ Within each workspace, users can be grouped in Teams. See definitions in [Termin
 
 Entities can also be shared directly with individual users, so a team is no longer required to share with specific people.
 
-Teams are configured on the GUI, from the settings menu.
+Teams are configured in **Settings → Members**, on the **Teams** tab. You can search for a team, and filter the list with **All / My teams / Security**. The list shows these columns: **Team**, **Type**, **Team admins** and **Members**.
 
 <div data-with-frame="true"><img src="../.gitbook/assets/team-configuration.png" alt=""></div>
 
@@ -204,9 +215,13 @@ There are two types of teams:
 * Sharing teams: Those teams are mainly used to share objects between users.
 * Security teams: They work exactly as sharing teams with an additional property: a `security name`. Those are used in row level security and column security configuration policies.
 
+To create a team, click **+ Team** and choose **Sharing team** or **Security team**. For a security team, the dialog also asks for a **Security Team name**, with this note: "Security name will be used in row level security rules and cannot be changed after creation."
+
 #### 1.4.1 Designating team administrators
 
-When adding members to teams, you can designate them as team administrators. Team administrators do NOT need any specific privileges to manage the members of the teams they administrate.
+Only sharing teams have team administrators. When adding members to a sharing team, you can designate them as team administrators in the **Admin** column. A sharing team needs at least one. Team administrators do NOT need any specific privileges to manage the members of the teams they administrate.
+
+Security teams have no team administrators. To create or change them, a user needs the **Manage Access DataSource, Row Level Security and Column Security** workspace permission.
 
 <div data-with-frame="true"><img src="../.gitbook/assets/team_admin.png" alt=""></div>
 
@@ -296,11 +311,11 @@ A Sheet contains multiple views, such as charts, grids and pivot tables. They al
 
 Click **Share** at the top right of the sheet.
 
-<div data-with-frame="true"><img src="../.gitbook/assets/sharing_button.png" alt="Share button at the top right of a sheet"></div>
+<div data-with-frame="true"><img src="../.gitbook/assets/sharing_button.png" alt=""></div>
 
 The **Share sheet** dialog sets who has access to the sheet, and which of its views are shared. Each view has its own switch, and **Select all views** changes them all at once.
 
-<div data-with-frame="true"><img src="../.gitbook/assets/share_sheet.png" alt="Share sheet dialog with the list of views"></div>
+<div data-with-frame="true"><img src="../.gitbook/assets/share_sheet.png" alt=""></div>
 
 * A shared view follows the access of its sheet: if a team has the **Editor** level on the sheet, its members can edit all of the shared views.
 * The default view is always shared when the sheet is shared.
@@ -329,7 +344,7 @@ Open the sheet model, select the column and turn on **Shared with viewers**. You
 
 Shared columns are available to all users of the sheet. They can use them in their own formulas, and add them to their views. A column that is not shared is visible only to you. Columns that come from a data source are always shared.
 
-<div data-with-frame="true"><img src="../.gitbook/assets/sheet_model.png" alt="Sheet model"></div>
+<div data-with-frame="true"><img src="../.gitbook/assets/sheet_model.png" alt=""></div>
 
 ### 2.2 Sharing Data Sources
 
@@ -353,31 +368,33 @@ Default readers apply when no row security rule is active, or when the user is n
 
 The owner of the data source can change its default readers. Other users need edit access to the data source and the workspace permission to manage row level and column security.
 
-<div data-with-frame="true"><img src="../.gitbook/assets/row_security.png" alt="Row security tab"></div>
+<div data-with-frame="true"><img src="../.gitbook/assets/row_security.png" alt=""></div>
 
 **Who changes the data**
 
 The **Editor** level alone does not let a user change the data. Rights to edit cells, add or remove rows and add columns come from **Permissions → Edition rules**. The owner and KAWA administrators do not need a rule.
 
-<div data-with-frame="true"><img src="../.gitbook/assets/edition_rules.png" alt="Edition rules tab"></div>
+<div data-with-frame="true"><img src="../.gitbook/assets/edition_rules.png" alt=""></div>
 
 #### b. Data Providers
 
-Data providers are databases or external APIs to which KAWA is connected to import data. They are not shared with named people or teams. Instead, a provider can be restricted with **Data provider is restricted**: only users with the workspace permission to access restricted data providers can then use it.
+Data providers are databases or external APIs to which KAWA is connected to import data. The GUI also calls them connections: when you create a data source from an external system, you **Select a connection** or click **+ Create new connection**, which opens the **Create new data provider** dialog.
 
-<div data-with-frame="true"><img src="../.gitbook/assets/restricted_provider.png" alt="Data provider is restricted option"></div>
+Data providers are not shared with named people or teams. Instead, a provider can be restricted with **Data provider is restricted**: only users with the workspace permission to access restricted data providers can then use it. In a new provider, **Data provider is restricted** is on by default.
+
+<div data-with-frame="true"><img src="../.gitbook/assets/restricted_provider.png" alt=""></div>
 
 ### 2.3 Sharing Dashboards
 
-Dashboards can be shared in the UI, in the same way as sheets and data sources. All the widgets of the dashboards follow the dashboard sharing policies and publications.
+Reports (dashboards) are shared with the **Share report** dialog, in the same way as sheets and data sources. The GUI calls dashboards **Reports**. All the widgets of the dashboards follow the dashboard sharing policies and publications.
 
 It means that the **Publish** and revert buttons on the dashboard will affect all views of the dashboards automatically.
 
-<div data-with-frame="true"><img src="../.gitbook/assets/publish_dashboard.png" alt="Publish and revert buttons on a dashboard"></div>
+<div data-with-frame="true"><img src="../.gitbook/assets/publish_dashboard.png" alt=""></div>
 
 KAWA can warn users who change the model of a sheet (a formula, for example) that is used in shared dashboards or applications. This check is off by default and is turned on by the administrator of the KAWA server, with `KAWA_CHECK_IMPACT_OF_MODEL_CHANGE`.
 
-<div data-with-frame="true"><img src="../.gitbook/assets/impact.png" alt="Confirmation of a change that impacts a dashboard"></div>
+<div data-with-frame="true"><img src="../.gitbook/assets/impact.png" alt=""></div>
 
 ### 2.4 Sharing Apps
 
@@ -385,7 +402,7 @@ Click **Share** in the application (**Manage sharing** once it is shared) to ope
 
 The **Publish** and revert buttons act on the application as a whole.
 
-<div data-with-frame="true"><img src="../.gitbook/assets/share_app.png" alt="Share application dialog"></div>
+<div data-with-frame="true"><img src="../.gitbook/assets/share_app.png" alt=""></div>
 
 ### 2.5 Sharing Workflows
 
@@ -404,7 +421,9 @@ A user with the **Runner** level can run the workflow even if the sheets and dat
 
 To change a view inside a workflow, an editor also needs the required permission on the sheet that the view uses. Without it, the workflow editor shows "Last view update was not successful." and the change is not applied.
 
-<div data-with-frame="true"><img src="../.gitbook/assets/impact_w.png" alt="Last view update was not successful"></div>
+<!-- TODO: retake impact_w.png in the new workflow editor -->
+
+<div data-with-frame="true"><img src="../.gitbook/assets/impact_w.png" alt=""></div>
 
 ### 2.6 Sharing Artifacts
 
@@ -417,13 +436,13 @@ When the artifact is an application, it may use other entities, such as data sou
 3. Tick the changes you want, or use **Select all**. Changes that you are not allowed to make have to be made by someone else.
 4. Click **Share and apply**. The button shows the number of changes, for example **Share and apply 2 changes**. With no change ticked, it reads **Share**.
 
-<div data-with-frame="true"><figure><img src="../.gitbook/assets/share_artifact_what_the_app_needs.png" alt="Share artifact dialog with the What the app needs section and the Review button"><figcaption></figcaption></figure></div>
+<div data-with-frame="true"><figure><img src="../.gitbook/assets/share_artifact_what_the_app_needs.png" alt=""><figcaption></figcaption></figure></div>
 
-<div data-with-frame="true"><figure><img src="../.gitbook/assets/share_artifact_review_ticked.png" alt="Review page with one of two changes ticked"><figcaption></figcaption></figure></div>
+<div data-with-frame="true"><figure><img src="../.gitbook/assets/share_artifact_review_ticked.png" alt=""><figcaption></figcaption></figure></div>
 
 If the application uses a workflow whose playbook names skills, these skills are also dependencies of the application. They are checked in **What the app needs** and listed on the **Review** page, with the skill icon and the hint **Skill**. The people you share with need to be able to view them.
 
-<div data-with-frame="true"><figure><img src="../.gitbook/assets/share_artifact_review_skills.png" alt="Review page listing four skills under Already works"><figcaption></figcaption></figure></div>
+<div data-with-frame="true"><figure><img src="../.gitbook/assets/share_artifact_review_skills.png" alt=""><figcaption></figcaption></figure></div>
 
 Making the artifact private later does not undo these changes.
 
@@ -440,5 +459,5 @@ If people with access to the application still lack something, a badge on its **
 * **Skills** use the **Share skill** dialog. A new skill is created with **General access** set to **Viewer**: everyone in the workspace can view it.
 * **Python tools** are always available to the whole workspace. Their sharing can be viewed but not changed.
 
-<div data-with-frame="true"><figure><img src="../.gitbook/assets/share_agent.png" alt="Share agent dialog"><figcaption></figcaption></figure></div>
+<div data-with-frame="true"><figure><img src="../.gitbook/assets/share_agent.png" alt=""><figcaption></figcaption></figure></div>
 
