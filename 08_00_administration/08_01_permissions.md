@@ -134,10 +134,11 @@ In each workspace, users benefit from a set of permissions, organised into three
 
 These permissions grant direct or indirect access to all data and are grouped into a highlighted "danger zone" marked with a warning icon:
 
-* Access restricted data and restricted data providers
-* Manage row-level and column-level security
-* Manage workspace members
-* Edit workspace settings
+* Data administrator: bypasses row and column level security and accesses restricted data providers
+* Manage Access DataSource, Row Level Security and Column Security
+* Manage users
+* Manage workspace settings
+* Export the whole workspace (every entity, shared or not) for a release train
 
 The member list can be searched and filtered by role.
 
@@ -328,8 +329,6 @@ Open the sheet model, select the column and turn on **Shared with viewers**. You
 
 Shared columns are available to all users of the sheet. They can use them in their own formulas, and add them to their views. A column that is not shared is visible only to you. Columns that come from a data source are always shared.
 
-<!-- TODO screenshot (replace sheet_model.png): the current image shows the old "Shared" checkbox column. New one: sheet model with the Visibility column and the column details open on "Shared with viewers". -->
-
 <div data-with-frame="true"><img src="../.gitbook/assets/sheet_model.png" alt="Sheet model"></div>
 
 ### 2.2 Sharing Data Sources
@@ -354,13 +353,13 @@ Default readers apply when no row security rule is active, or when the user is n
 
 The owner of the data source can change its default readers. Other users need edit access to the data source and the workspace permission to manage row level and column security.
 
-<div data-with-frame="true"><img src="../.gitbook/assets/row_security.png" alt="Sheet model"></div>
+<div data-with-frame="true"><img src="../.gitbook/assets/row_security.png" alt="Row security tab"></div>
 
 **Who changes the data**
 
 The **Editor** level alone does not let a user change the data. Rights to edit cells, add or remove rows and add columns come from **Permissions → Edition rules**. The owner and KAWA administrators do not need a rule.
 
-<div data-with-frame="true"><img src="../.gitbook/assets/edition_rules.png" alt="Sheet model"></div>
+<div data-with-frame="true"><img src="../.gitbook/assets/edition_rules.png" alt="Edition rules tab"></div>
 
 #### b. Data Providers
 
@@ -385,8 +384,6 @@ KAWA can warn users who change the model of a sheet (a formula, for example) tha
 Click **Share** in the application (**Manage sharing** once it is shared) to open the **Share application** dialog. The views and dashboards of the application are shared, or made private, together with it, and its dashboards get the same access as the application.
 
 The **Publish** and revert buttons act on the application as a whole.
-
-<!-- TODO screenshot (replace share_app.png): the current image shows "Teams with access" and "Only added teams can access". -->
 
 <div data-with-frame="true"><img src="../.gitbook/assets/share_app.png" alt="Share application dialog"></div>
 
@@ -434,7 +431,7 @@ If people with access to the application still lack something, a badge on its **
 
 {% hint style="info" %}
 **What the app needs** is part of the **Share artifact** dialog only. Applications made in the **Applications** section are shared with the **Share application** dialog, which does not check dependencies.
-{% end hint %}
+{% endhint %}
 
 
 ### 2.7 Sharing AI agents, skills and Python tools
