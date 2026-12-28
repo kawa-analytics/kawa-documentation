@@ -421,8 +421,6 @@ A user with the **Runner** level can run the workflow even if the sheets and dat
 
 To change a view inside a workflow, an editor also needs the required permission on the sheet that the view uses. Without it, the workflow editor shows "Last view update was not successful." and the change is not applied.
 
-<!-- TODO: retake impact_w.png in the new workflow editor -->
-
 <div data-with-frame="true"><img src="../.gitbook/assets/impact_w.png" alt=""></div>
 
 ### 2.6 Sharing Artifacts

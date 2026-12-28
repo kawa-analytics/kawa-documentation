@@ -12,9 +12,9 @@ In order to configure security on data sources, users must either own them or ha
 
 ## 1. Column level security
 
-Column level associates to one column in a data source a set of rules to limit access to that column.
+Column level security sets rules on one column of a data source to limit access to its values.
 
-> **Important:** If one of the below condition is matched, the user will **BYPASS** the column level security and see the entire dataset regardless of what is configured: User OWNS the data source, User is an application ADMIN, or User has the `Data administrator` workspace flag.
+> **Important:** If one of the below conditions is matched, the user will **BYPASS** the column level security and see the entire dataset regardless of what is configured: User OWNS the data source, User is an application ADMIN, or User has the `Data administrator` workspace flag.
 
 A rule targets a given Audience (Teams or individual users), and has a particular condition:
 
@@ -34,7 +34,7 @@ If a user is targeted by more than one rule, the most restrictive applies.
 
 Row level security will filter the rows of a given data source based on a set of rules.
 
-> **Important:** If one of the below condition is matched, the user will **BYPASS** the row level security and see the entire dataset regardless of what is configured: User OWNS the data source, User is an application ADMIN, or User has the `Data administrator` workspace flag.
+> **Important:** If one of the below conditions is matched, the user will **BYPASS** the row level security and see the entire dataset regardless of what is configured: User OWNS the data source, User is an application ADMIN, or User has the `Data administrator` workspace flag.
 
 #### a. Security Mapping
 
@@ -76,12 +76,12 @@ The mapping between user or team identification is saved in a special data sourc
 
 This type of data source behaves like a normal data source. It can be connected to external systems, CSV files etc...
 
-Access Tables require the 'Manage Access DataSource, Row Level Security and Column Security' to be created.
+Access Tables require the 'Manage Access DataSource, Row Level Security and Column Security' permission to be created.
 
 In addition to the normal data source configuration, Access Tables require its creator to explicitly designate which column contains a user identifier. Under **Current user is identified by**, set **User identifier** to one of these:
 
 * **User id**: The unique id of the user in KAWA, usually their email address. Do not use the **User id** shown in **Settings → User Profile**: it is a different, internal id, and it does not match any user here.
-* **User perimeter**: The name of the user's current perimeter. A perimeter is a named group of users. A user can belong to several perimeters, and selects the current one in **Settings → User Profile**. A user with no perimeter selected is identified only by the `#MATCH_MANY_TOKEN#` rows.
+* **User perimeter**: The name of the user's current perimeter. A perimeter is a named group of users. A user can belong to several perimeters, and selects the current one in **Settings → User Profile**. For a user with no perimeter selected, only the rows whose identifier is `#MATCH_MANY_TOKEN#` apply.
 * **User security teams**: The `security names` of all the security teams the user belongs to.
 
 #### b. Security Rules
