@@ -105,4 +105,54 @@ A workflow and a data source can carry a criticality: low, medium or high. It is
 
 ## 3. Patch releases (3.0.x)
 
-No patch release yet.
+### Patch 3.0.4
+
+**Release candidate:** 3.0.4rc1, 30 December 2026. The final version is not released yet.
+
+**Server**
+
+* **Audit trail** — KAWA records who did what in a workspace: rows created, changed or deleted with the values before and after, definitions, schedules, access rights, runs, sub-workflows, forms, exports, emails and sign-ins. An application reads it with `GET /artifact-api/audit`, and records a decision with `POST /artifact-api/audit`. People read the events they have rights on, and no event can be changed or deleted.
+* **Audit trail** — a new workspace permission, `AUDITOR`, lets a member read every event of the workspace.
+* **Connections** — an account in an outside service (Slack, Gmail, HubSpot…) can be kept in a workspace as a connection and shared. The people who may run it act through it without seeing its credentials. Connections need the OpenConnector service and the setting `KAWA_OPEN_CONNECTOR_CONFIGURATION`.
+* **Workflows** — a formula can belong to one step of a workflow and read the variables of the workflow, with `WORKFLOW_VARIABLE('new_limit', 'decimal')`. These formulas are written with `kawa-dsl`.
+* **Workflows** — the run history says when a step found no rows and the steps after it were skipped. A workflow that is already deployed says it once it is deployed again.
+* **Applications** — an application reads the definition of a sheet or a data source by its tag, columns and formulas included, with `GET /artifact-api/entities`.
+* **Agents** — the runs of an agent can be selected by start date and by outcome.
+* **Sharing** — an item stays in its folder when its sharing is saved. It moved to the top of Shared.
+* **Folders** — moving a folder onto an artifact is refused. The folder disappeared from the tree with its contents. Creating a folder with an empty name, a name already used or a deleted parent is refused with a clear error.
+* **Security** — Apache HttpClient is upgraded to a version without known vulnerabilities.
+
+**Interface**
+
+* **Artifacts** — the Artifacts page shows its artifacts in folders, private and shared. Folders can be created, renamed, moved and deleted, and several items can be moved at once, with an undo.
+* **Workflows** — the **Decide with AI** step is now called **Classify with AI**, with clearer texts. Existing steps keep their name and their columns.
+* **Workflows** — the formulas of a workflow step are shown read-only, under **Step formulas**.
+* **Workflows** — in the run history, a step that found no rows and skipped the rest of the run is marked **Skipped: no rows**.
+* **Views** — a column group can be renamed from the **Hide fields** panel.
+* **Folders** — the folders of a section show at once when the section is opened again, and are refreshed in the background.
+* **Charts** — with **Split charts**, stacked bars start at 0 in each chart, and a series without values no longer makes the whole chart disappear.
+* **Charts** — with **Swap axis**, the categories keep their order when trend lines are on, and True and False bars have the right label.
+* **Charts** — the tooltip of a **Stacked groups** chart grouped by a number is shown again.
+* **Pivot** — a blank value in the Columns field has its own column. It was mixed up with the grand total.
+* **Pivot** — the Total row follows the first row field that is switched on, and **Apply format**, then **To other fields**, works again.
+* **Conditional formatting** — a color scale at group depth asks for its aggregation before it can be saved.
+* **Sheets** — the default view of a shared sheet can no longer be unshared. People the sheet was shared with opened an empty page.
+* **Sheets** — in a manual input column of type Number, the text values of the mapped column are kept, and a number can be cleared.
+* **Sheets** — the bottom of the SQL editor is visible again in the **Edit formula** dialog.
+* **Data sources** — an archived column stays in its edition rule, and the rule applies again when the column is restored.
+* **Data sources** — **Check access** says why an Explorer cannot add columns.
+* **Control panel** — a hint explains that the operator of a filter is only the initial one: once a user changes the filter, their own operator is kept.
+* **Applications** — an Explorer who edits their own application is no longer offered to create a control panel filter, which was refused on save.
+* **Dashboards and applications** — a new name or a new sharing shows at once in the sidebar and the header. It sometimes needed a reload.
+* **User profile** — **Apply** is enabled when only the perimeter changes.
+* **Markdown** — a link to a heading of the same page scrolls to it. It reloaded KAWA.
+* **Menus** — a long section title wraps instead of making the menu scroll sideways.
+
+**Workflow engine**
+
+* **History** — the engine tells KAWA about the sub-workflows it starts, and the forms it assigns, reminds, escalates or closes, with their emails. The audit trail needs it: upgrade the engine together with the server.
+* **Security** — Spring Boot is upgraded to a version without known vulnerabilities.
+
+**Python runner**
+
+* **Security** — when the packages of a script cannot be installed, the error no longer prints the environment variables of the runner.

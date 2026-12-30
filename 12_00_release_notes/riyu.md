@@ -4,6 +4,29 @@ Release notes of Riyu, KAWA's AI co-builder. See [Riyu — AI co-builder](../riy
 
 Riyu is delivered as one image. Each version is named after the tag of that image. The versions are listed newest first.
 
+## 3.0.4
+
+**Release candidate:** 3.0.4rc1, 30 December 2026. The final version is not released yet.
+
+**New**
+
+* **Guided build** — a new mode in the mode menu, to build a new process, or to replace, move or document an existing one. Riyu describes how the process works today and how it must work, proves its rules against the old results, and builds in KAWA only after you approve. It reads Excel, VBA, Alteryx and Oracle Forms files, and other formats through a script it writes. This is a first version.
+* **Connectors** — a project has a **Connectors** tab: it lists the connections of the workspace to outside services, and **New connection** adds one. Riyu can then act in these services from the chat. Your administrator sets up connections in KAWA first.
+* **Autopilots** — up to eight agents can share the items of a run, which makes long runs faster.
+* **Autopilots** — a run starts from what the previous one left: its notes, the items not done and the findings still open.
+* **Autopilots** — a flight plan can take its business date from the data instead of today's date.
+* **Autopilots** — the page of a run shows everything the run recorded, such as the old and new values of a change, its reason, and why an action was refused.
+* **Autopilots** — the AI allowance is checked while a run works. A run that uses it up is stopped and marked as incomplete. A new autopilot gets 150,000 tokens a day and 3,000,000 a month by default.
+* **Autopilots** — in the chat, you can ask what an autopilot did, why a run stopped or what its report said.
+* **Models** — in the account menu, **Model** is one list, grouped by maker, with a description of each model.
+* **Administration** — `GET /health` and `GET /version` answer for Riyu itself, without a login.
+* **Command line** — the `kawa` command line of the agent carries the changes of kawa-dsl 3.0.4. See the [kawa-dsl release notes](python/kawa-dsl.md).
+
+**Fixes**
+
+* **Appearance** — a change between light and dark made in another tab is followed.
+* **Security** — a library of the image is upgraded to a version without known vulnerabilities.
+
 ## 3.0.3
 
 **Release date:** 21 December 2026

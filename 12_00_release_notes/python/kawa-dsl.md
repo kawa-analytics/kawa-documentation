@@ -9,6 +9,36 @@ kawa version
 
 The versions are listed newest first. Each one lists what a user of the command line can see; internal changes are left out.
 
+## 3.0.4
+
+**Release candidate:** 3.0.4rc1, 30 December 2026 (`pip install kawa-dsl==3.0.4rc1`). The final version is not released yet.
+
+Connectors, the audit trail, `kawa artifact entities`, the formulas of a workflow step and the selection of an autopilot's runs need KAWA 3.0.4.
+
+**New**
+
+* **Connectors** — `kawa connector` acts in outside services (Slack, Gmail…) through the connections kept in KAWA: `connections`, `services`, `actions`, `guide`, `call`, `create` and `connect`.
+* **Workflows** — a computed column with `scope = {workflow = "…", task = "…"}` belongs to one workflow step, and its formula reads the variables of the workflow with `WORKFLOW_VARIABLE('name', 'type')`. The step gives their values in `variables`. `kawa plan` refuses such a formula used anywhere else, and a variable without a value.
+* **Playbooks** — `kawa plan` and `kawa check` verify the `check=` function of a playbook. `kawa check` also says when the installed kywy is too old to run it.
+* **Artifacts** — `kawa artifact audit` searches the audit trail of the workspace by object, row, person, run or date, and `kawa artifact audit decide` records a decision.
+* **Artifacts** — `kawa artifact schema`, `user`, `entities` and `documents`, and `kawa files metadata`, make the same calls as a page does.
+* **Autopilots** — `kawa autopilots list` gives the autopilots with their schedule and last run, and `kawa autopilots metrics <tag>` the value of each metric run after run. `kawa autopilots runs` takes `--from`, `--to` and `--outcome`.
+* **Autopilots** — `parallel = N` in a flight plan, from 1 to 8, shares the items of a run between several agents.
+* **Autopilots** — `as_of` in a flight plan reads the business date from the data. Date filters can be relative to it, such as `lt = { as_of = -14 }`.
+* **Autopilots** — a metric with `for = "<list>"` is read once per item.
+* **Autopilots** — a run remembers: `pilot note` leaves a note to the next run, and `pilot issue` keeps a finding open until a later run closes it.
+* **Autopilots** — a run records more: the reason of a write (`--why`), the old and new values of an update, and the certainty of a judgement (`--certainty`).
+* **Autopilots** — `pilot validate --live` puts every check of the flight plan to a wrong value, without writing anything, and names those it could not prove.
+* **Autopilots** — a new autopilot gets 150,000 AI tokens a day and 3,000,000 a month by default. It was 10,000 and 50,000, less than one real run a day.
+* **Agent skills** — `build-kawa-artifact` 4.8.0: a page can read the audit trail, record a decision, show the formula of a column and select the runs of an autopilot.
+
+**Fixes**
+
+* **Autopilots** — `pilot run <workflow> key=value` sends the value as it is written. It was read as JSON.
+* **Autopilots** — `pilot insert`, `update`, `delete`, `run` and `load` find their step when only one can take them: `--step` can be left out.
+* **Autopilots** — a `pilot` command waits for the one before it to finish. It failed at once.
+* **Autopilots** — a report that is too long is shortened in its longest lists. Its header and its text stay whole.
+
 ## 3.0.3
 
 **Release date:** 21 December 2026

@@ -8,6 +8,13 @@ pip install --upgrade kywy
 
 The versions are listed newest first.
 
+## 3.0.4
+
+**Release candidate:** 3.0.4rc1, 30 December 2026 (`pip install kywy==3.0.4rc1`). The final version is not released yet.
+
+* **Playbooks** — `@kawa_playbook` takes `check=`, a function `check(outputs, inputs)` that verifies the content of the agent's answer. The agent corrects what the function refused, two times at most. If the answer is still wrong, the run stops with the reasons.
+* **Playbooks** — when an output table declares the text columns `check` and `check_reason`, its rows are marked `passed` or `failed` instead, and the run goes on. A missing row still stops it.
+
 ## 3.0.3
 
 **Release date:** 21 December 2026
