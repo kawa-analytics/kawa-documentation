@@ -31,77 +31,93 @@ From within the Script section, you can use AI to generate scripts with the corr
 
 <div data-with-frame="true"><img src=".gitbook/assets/ai_assist3.png" alt=""></div>
 
-## 2. Integrated AI Chat
+## 2. AI Agents and Metadata
 
-You can interact with your data intuitively using Kawa's integrated AI Chat. It utilizes a comprehensive understanding of sheet structures and employs a multi-agent approach to facilitate seamless data exploration. This feature allows you to engage with your data naturally, enhancing the efficiency and effectiveness of data analysis. By integrating AI capabilities, Kawa ensures that you can easily access and interpret complex datasets, making informed decisions based on real-time insights.
+### 2.1 AI Agents
 
-### 2.1 Using the chat
+An AI agent in KAWA is an autopilot: it operates one artifact on its own, on a schedule or on demand, by following its operating skill. Each agent acts under its own identity and with its own access rights. See the definition in [Terminology](13_00_terminology.md#agent).
 
-The chat can be found in three places:
+Agents are created and changed in [Riyu](riyu-ai-co-builder.md). In KAWA they are read-only: the **Agents** page shows what each agent does, when it runs and who it is shared with.
 
-* In a sheet (Access on the top of the page, `Ask AI`)
-* In a dashboard (Access on the top of the page, `Ask AI`)
-* In an application (Access at the bottom left: `Chat with your data`)
+#### 2.1.1 The Agents page
 
-<div data-with-frame="true"><img src=".gitbook/assets/ai-chat1.png" alt=""></div>
-
-**Starting a conversation:** To start a new conversation, click the (+Chat) button at the top. Each conversation is private and retains the full history of messages exchanged with Kawa's agents.
-
-**Selecting the correct agent:** When you send a message in a conversation, it's directed to a specific agent. The available agents for your current context are listed in the Agents section at the top left. You can switch to a different agent at any time during the conversation.
-
-> When you switch agents, you'll see the relevant commands and suggestions defined by that agent's configuration in the right panel.
-
-**Data Analytics:** The agents have access to all the sheets of your context.
-
-| Chat        | Context                                        |
-| ----------- | ---------------------------------------------- |
-| Sheet       | The current sheet                              |
-| Dashboard   | All the sheets of the Dashboard                |
-| Application | All the sheets associated with the Application |
-
-When asked a question that is relative to data stored in one (or many sheets), the agent will often query the data to provide an answer.
-
-> The agent will use the security policy of the logged in users and will only access data that is authorized.
-
-Each query that the agents make will result in a visual and interactive section with three tabs:
-
-* A chart that shows a subset of the data in a visual manner
-* A Grid that shows the actual data that was retrieved
-* A Code section that shows the actual query
-
-The outcome of an analytics session can be bookmarked and, when working within a dashboard, added directly as a widget for easy access.
-
-<div data-with-frame="true"><img src=".gitbook/assets/ai-chat2.png" alt=""></div>
-
-## 3. Configuring Agents and Metadata
-
-This defines the context for the messages you send in the chat. Each interaction includes:
-
-* Information from the sheets, such as column definitions and metadata
-* Instructions and knowledge associated with the agent you're interacting with
-* The full history of previous messages within the active conversation
-
-Together, these elements ensure the AI has the necessary context to generate accurate and relevant responses.
-
-### 3.1 AI Agents
-
-Each workspace includes a default AI agent named Paul. Agents are configured with specific instructions, connected knowledge sources (including unstructured data), a set of commands, and defined capabilities to assist with tasks and queries. See definitions in [Terminology](13_00_terminology.md#agent) section.
-
-Agents can be configured from the agent section:
+Open the **Agents** page from the robot icon in the left menu. The page requires the **Manage AI agents** workspace permission.
 
 <div data-with-frame="true"><img src=".gitbook/assets/ai_agents1.png" alt=""></div>
 
-Agents can be added, updated and removed. Note: The default agent can be edited but not removed.
+* Search for an agent by name, and filter the list with **All**, **Favorites**, **Mine** or **Shared**.
+* The list shows the **Name** (marked **SHARED** when the agent is shared), **Creation date**, **Last modification** and **Owner**.
+* In **Actions**, the star adds the agent to your favorites. The **⋮** menu holds **Add to favorites**, **Share**, **Copy Tag** and **Delete**.
+* **Copy Tag** copies the agent's tag, its stable name. Applications and the `kawa` command line read an agent's runs by its tag.
+* **Delete** is available only to the owner of the agent and to KAWA administrators. Deleting an agent also deactivates its own user.
 
-> All agents are always shared on the entire workspace. Anyone with the `Edit Agent` flag can edit them.
+#### 2.1.2 What an agent is made of
 
-Agents are accessible within the various AI chats, allowing users to interact with them directly to retrieve information, execute commands, or perform specific tasks based on the agent's configuration.
+<div data-with-frame="true"><img src=".gitbook/assets/agent_settings.png" alt=""></div>
 
-### 3.2 Sheet Metadata
+| Block       | Field                | What it means                                                                                                |
+| ----------- | -------------------- | ------------------------------------------------------------------------------------------------------------ |
+| Skill brief |                      | The brief Riyu generated the operating skill from. It is not shown when an existing skill was picked.        |
+| Definition  | Display name         | The name of the agent.                                                                                       |
+|             | Description          | A short description.                                                                                         |
+|             | Behaviour            | **Quicker, routine tasks** or **Harder, complex tasks**. See below.                                          |
+|             | Operating skill      | The skill the agent follows. The eye icon opens it (see 2.1.3).                                              |
+|             | Priority skills      | Other skills the agent reads after its operating skill.                                                      |
+|             | Artifacts to operate | The one artifact the agent operates.                                                                         |
+| Schedule    | On / off             | Turns scheduled runs on or off.                                                                              |
+|             | Frequency            | **Manual only**, **Every N min**, **Hourly**, **Daily** or **Weekly**, with the time fields that go with it. |
+|             | Time zone            | The time zone of the schedule. The page header sums it up, for example "Daily at 07:30 (America/New_York)".  |
+| Identity    | Runs as              | The agent's own KAWA user. Scheduled runs use its access rights.                                             |
 
-When chatting with data, the AI model has access to sheet metadata from multiple sources:
+<div data-with-frame="true"><img src=".gitbook/assets/agent_schedule.png" alt=""></div>
 
-* Column details from the sheets, including each column's type, name, and description.
+**Behaviour** sets the size of the model the agent runs on. Riyu also offers **Quickest** for simple checks and, where the administrator offers several models, a choice of model instead of the behaviour. The KAWA page then shows only the behaviour.
+
+{% hint style="info" %}
+To change an agent, open it in Riyu. Changes are not made from KAWA.
+{% endhint %}
+
+#### 2.1.3 Operating skill and flight plan
+
+The operating skill tells the agent what to do. Click the eye icon next to **Operating skill** to read it.
+
+<div data-with-frame="true"><img src=".gitbook/assets/agent_operating_skill.png" alt=""></div>
+
+* `SKILL.md` describes the activity and its objectives.
+* `references/autopilot.toml` is the flight plan: what the agent reads and writes (sheets, data sources, workflows, artifacts), the steps of a run and the checks (gates) it must clear before the run closes.
+* The tabs at the top (**v1**, **v2**, …) show the versions of the skill.
+
+Changes to the flight plan syntax are listed in the [kawa-dsl release notes](12_00_release_notes/python/kawa-dsl.md).
+
+#### 2.1.4 Runs
+
+* A scheduled run always uses the agent's own access rights.
+* In Riyu, **Run now** starts a run with the agent's own rights (**Run as the autopilot**) or with your own rights (**Run as me**). Everyone who can view the agent can use **Run as the autopilot**. **Run as me** is offered only to people who can change the agent.
+* Each agent has its own daily and monthly AI allowance.
+* The run history and run reports are in Riyu.
+
+In KAWA, **Details** at the top right shows the creator, the general access of the agent, and its creation and update dates. **Next run** and **Activity** are not reported to KAWA yet: see them in Riyu.
+
+<div data-with-frame="true"><img src=".gitbook/assets/agent_details.png" alt=""></div>
+
+#### 2.1.5 Sharing and access
+
+An agent is shared with the **Share agent** dialog, from **Share** at the top right or from the **⋮** menu. See [Sharing AI agents, skills and Python tools](08_00_administration/08_01_permissions.md#id-2.7-sharing-ai-agents-skills-and-python-tools).
+
+An agent is also a member of the workspace: it appears under the **Agents** filter in **Settings → Permissions**. It needs access to the data its flight plan names. In Riyu, **Access** lists what the agent needs and whether it has it, and **Fix** gives what is missing, as far as your own rights allow.
+
+| Action                                   | Who can do it                                                                       |
+| ---------------------------------------- | ----------------------------------------------------------------------------------- |
+| See the agent in the list, open its page | Members the agent is shared with who have the **Manage AI agents** permission       |
+| Run the agent                            | Everyone who can view it (**Run as the autopilot**). **Run as me**: only people who can change it |
+| Change the agent                         | In Riyu only                                                                        |
+| Delete the agent                         | The owner and KAWA administrators                                                   |
+
+### 2.2 Sheet Metadata
+
+The AI features that assist configuration, such as the formula editor and chart suggestions, have access to sheet metadata from multiple sources:
+
+* Column details from the sheets: the name and type of each column. Column descriptions are used when the AI suggests descriptions for other columns.
 
 In order to configure the description for each column, go to the sheet model: Model > Three dots menu of any column > Update description
 
@@ -109,9 +125,9 @@ In order to configure the description for each column, go to the sheet model: Mo
 
 * AI Metadata, which is a free-text field defined in the model. This allows you to provide any additional, context-specific information about your sheets to guide and enrich the AI's responses.
 
-Configuring the AI Metadata can also be done through the sheet model: Model > AI Metadata (third tab on the right)
+Configuring the AI Metadata can also be done through the sheet model: Model > **AI Metadata** tab
 
-## 4. Connecting KAWA to your LLM through the Chat API
+## 3. Connecting KAWA to your LLM through the Chat API
 
 This section is reserved for platform administrators with an ADMIN account. In order to connect to a LLM, KAWA must be configured to an Open AI API on any provider. The API must be strictly compatible with Open AI specifications. Please contact support@kawa.ai for any requests to adjust KAWA to your API.
 

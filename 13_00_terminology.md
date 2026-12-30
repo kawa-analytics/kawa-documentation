@@ -9,11 +9,11 @@ nav_order: 44
 
 ### Agent
 
-**In KAWA:** A workspace-wide AI assistant available in AI chats. Each agent is configured with instructions, connected knowledge sources (including unstructured data), a set of commands, and defined capabilities to help with tasks and queries. Every workspace includes a default agent (Paul) that can be edited but not removed; users with the Edit Agent flag can create, update, or remove other agents.
+**In KAWA:** An autopilot that operates one artifact by following its operating skill, on a schedule or on demand, under its own identity and with its own access rights. Agents are created and changed in Riyu; in KAWA they are read-only.
 
 **How it relates to data modelling and standard terminology:** Not a data object; an application component that augments analysis and automation; comparable to BI assistants or workflow bots that sit outside the relational model but can read model metadata and execute queries/commands.
 
-**Used in:** [AI Integration](06_00_ai_integration.md) section.
+**Used in:** [AI Integration, section 2.1](06_00_ai_integration.md#id-2.1-ai-agents) and [Riyu](riyu-ai-co-builder.md).
 
 #### Artifact
 

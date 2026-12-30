@@ -234,7 +234,7 @@ The main assets of KAWA can be shared with other members of the workspace they b
 Three separate questions decide what a person can do:
 
 * **Who sees and edits an entity?** Its sharing, set in the **Share** dialog.
-* **Who runs it?** Also its sharing: the **Runner** level or above. This applies to workflows, data sources and AI agents.
+* **Who runs it?** Also its sharing: the **Runner** level or above. This applies to workflows and data sources. For AI agents, see [section 2.7](#id-2.7-sharing-ai-agents-skills-and-python-tools).
 * **Who reads the rows?** The data source: its [default readers and row security rules](#id-2.2-sharing-data-sources). Sharing a sheet or a dashboard shows it, but does not give access to its rows.
 
 #### a. Sharing an entity
@@ -257,11 +257,11 @@ Each level includes everything the level before it allows.
 | Level      | What it allows                                                       | Available on                            |
 | ---------- | -------------------------------------------------------------------- | --------------------------------------- |
 | **Viewer** | View the entity                                                      | All entities                            |
-| **Runner** | Viewer, plus run a workflow or an AI agent, or load a data source    | Workflows, data sources, AI agents only |
+| **Runner** | Viewer, plus run a workflow or load a data source                    | Workflows, data sources, AI agents only |
 | **Editor** | Runner (where it exists) or Viewer, plus edit                        | All entities                            |
 | **Admin**  | Editor, plus manage access: add or remove people, change their level | All entities, named people and teams only |
 
-> **Important:** Viewing does not allow running. To run a workflow, a user needs the **Runner** level or above on the workflow and on every sub-workflow it calls, and the **Run workflows** workspace permission.
+> **Important:** Viewing a workflow or a data source does not allow running it. To run a workflow, a user needs the **Runner** level or above on the workflow and on every sub-workflow it calls, and the **Run workflows** workspace permission.
 
 #### c. General access
 
@@ -269,7 +269,7 @@ Each level includes everything the level before it allows.
 | -------------- | -------------------------------------------------------------------------------------- |
 | **Restricted** | Only the people and teams added to the entity                                          |
 | **Viewer**     | Anyone in the workspace can view                                                       |
-| **Runner**     | Anyone in the workspace can view and run (workflows, data sources and AI agents only)  |
+| **Runner**     | Anyone in the workspace can view and run (workflows and data sources). Also available on AI agents, see [section 2.7](#id-2.7-sharing-ai-agents-skills-and-python-tools) |
 | **Editor**     | Anyone in the workspace can view and edit, and run where the entity can be run         |
 
 General access never gives the **Admin** level.
@@ -453,7 +453,7 @@ If people with access to the application still lack something, a badge on its **
 
 ### 2.7 Sharing AI agents, skills and Python tools
 
-* **AI agents** use the **Share agent** dialog, which has the **Runner** level. A new agent is created with **General access** set to **Viewer**: everyone in the workspace can view it, but not run it. To let others run it, give them the **Runner** level.
+* **AI agents** use the **Share agent** dialog. A new agent is created with **General access** set to **Viewer**: everyone in the workspace can view it. In Riyu, anyone who can view an agent can run it with the agent's own rights (**Run as the autopilot**). A run with your own rights (**Run as me**) is offered only to people who can change the agent.
 * **Skills** use the **Share skill** dialog. A new skill is created with **General access** set to **Viewer**: everyone in the workspace can view it.
 * **Python tools** are always available to the whole workspace. Their sharing can be viewed but not changed.
 
