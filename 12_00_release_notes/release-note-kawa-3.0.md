@@ -12,9 +12,16 @@ Until 1.37, sharing an entity decided everything at once. In 3.0, three question
 
 * **Who sees and edits an entity** — its sharing, as before.
 * **Who runs it** — a new sharing level, **Runner**, between **Viewer** and **Editor**. A Runner can view and run a workflow, load a data source or run an agent, but not edit it. Viewing alone no longer lets a user run. **Runner** is also offered as general access ("Anyone in the workspace can view and run"), and each level in the **Share** dialog says what it adds to the one below.
+
+<div data-with-frame="true"><img src="../.gitbook/assets/share_dialog.png" alt=""></div>
+
 * **Who reads the rows** — the data source. **Default readers**, on its **Row security** tab and in **Access Control** of the creation dialog, is **Everyone in the workspace**, **Nobody** or **Teams and people**. The row security rules apply on top. Sharing a sheet or a dashboard shows it, and no longer gives its rows. These choices replace **Allow all access**, **Deny all access** and **Align with sharing**.
 
+<div data-with-frame="true"><img src="../.gitbook/assets/default_readers.png" alt=""></div>
+
 A view on a data source whose rows you do not read says "No data to show: you are not among the readers of the rows of this data source."
+
+See [Sharing](../08_00_administration/08_01_permissions.md#id-2.-sharing) and [Default readers](../08_00_administration/08_02_security.md#c.-default-readers).
 
 **What the upgrade does to what exists**
 
@@ -28,15 +35,26 @@ The data source page has a new **Permissions** section, after **Model**. It hold
 
 The **Edition rules** tab shows, in one table, who can change the data: **Edit cells** (all columns or some), **Add rows**, **Remove rows** and **Add columns**. A rule names users, AI agents and teams, or everyone. Adding rows and removing rows are now two separate rights. Rights add up across rules, and anyone else can only read. **Check access** shows what one person can change and which rules give it.
 
+<div data-with-frame="true"><img src="../.gitbook/assets/edition_rules.png" alt=""></div>
+
+See [Sharing Data Sources](../08_00_administration/08_01_permissions.md#id-2.2-sharing-data-sources).
+
 ### 1.3 Formulas — SQL mode
 
 The formula editor has a new **SQL** mode: type an SQL expression or paste a full `SELECT … FROM T`, and click a column or a variable in the list to insert it. **Format** tidies the SQL. A formula written in the other modes is shown as SQL, and the editor says when a formula cannot be written as SQL. `FLOOR` and `CEIL` are read from a formula written in SQL.
 
+<div data-with-frame="true"><img src="../.gitbook/assets/formula_sql_mode.png" alt=""></div>
+
 ### 1.4 Agents
 
 * **Sharing** — an agent is shared from its page, with the **Share agent** dialog.
+
+<div data-with-frame="true"><img src="../.gitbook/assets/share_agent.png" alt=""></div>
+
 * **Model** — an agent can name the exact model it runs on, and can run on the small model.
 * **Key** — the person who may change an agent creates the key it runs on. The key stops working when that person loses that right.
+
+See [AI Agents](../06_00_ai_integration.md#id-2.1-ai-agents).
 
 ### 1.5 Applications — documents and agent runs
 
