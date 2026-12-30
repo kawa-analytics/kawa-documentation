@@ -10,7 +10,7 @@ _The Riyu home screen._
 
 Riyu turns a prompt into a working deliverable. Depending on what you ask for, that can be an application, a dashboard, a presentation, a document, or an analysis of your data. Everything Riyu produces is stored as an artifact and can be revised by continuing the conversation.
 
-Riyu is distinct from the AI features built into the KAWA workspace itself. Those assist you while you configure formulas, charts and scripts, and let you chat with your data. Riyu builds and ships the finished application. See [AI Integration](06_00_ai_integration.md) for the in-product AI features.
+Riyu is distinct from the AI features built into the KAWA workspace itself. Those assist you while you configure formulas, charts and scripts. Riyu builds and ships the finished application. See [AI Integration](06_00_ai_integration.md) for the in-product AI features.
 
 ## 2. Accessing Riyu
 
@@ -156,7 +156,7 @@ Each project has its own page. The composer there opens conversations already sc
 | Instructions   | Standing guidance Riyu follows in every chat in the project                   |
 | Skills         | Reusable capabilities available to this project                               |
 | Data providers | External file sources the agent can read knowledge from, such as an SFTP drop |
-| Autopilots     | Scheduled read-only advisors that run against the project                     |
+| Autopilots     | Agents that each operate one artifact, on a schedule or on demand, by following the flight plan of their operating skill |
 | Artifacts      | Everything Riyu has built in the project                                      |
 
 Connecting a data provider asks for the host, credentials and a root directory, and lets you label the source and describe what it holds. The password is stored securely and is not shown again afterwards.

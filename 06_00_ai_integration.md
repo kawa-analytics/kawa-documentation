@@ -51,7 +51,23 @@ Open the **Agents** page from the robot icon in the left menu. The page requires
 * **Copy Tag** copies the agent's tag, its stable name. Applications and the `kawa` command line read an agent's runs by its tag.
 * **Delete** is available only to the owner of the agent and to KAWA administrators. Deleting an agent also deactivates its own user.
 
-#### 2.1.2 What an agent is made of
+#### 2.1.2 Creating an agent
+
+Agents are created in Riyu, inside a project. Open the project, go to its **Autopilots** tab and click **New autopilot**. The wizard has three steps:
+
+1. **Artifact**: pick the artifact to operate. An agent operates one artifact.
+2. **Skill**: choose where the operating skill comes from. **Use an existing skill** lists the operating skills of the project written for this artifact. **Generate a new skill** adds a **Generate** step, where Riyu writes the skill and its flight plan from your brief and the artifact.
+3. **Identity**: set the name, the model, the schedule and the **AI allowance**, then click **Create**.
+
+<div data-with-frame="true"><img src=".gitbook/assets/riyu_wizard_skill.png" alt=""></div>
+
+The **AI allowance** is the number of tokens the agent may use per day and per month on its own runs. It is prefilled with 150,000 per day and 3,000,000 per month, and both values must be above zero. The agent's KAWA API key is created automatically.
+
+<div data-with-frame="true"><img src=".gitbook/assets/riyu_wizard_identity.png" alt=""></div>
+
+To learn more about projects and artifacts, see [Riyu](riyu-ai-co-builder.md).
+
+#### 2.1.3 What an agent is made of
 
 <div data-with-frame="true"><img src=".gitbook/assets/agent_settings.png" alt=""></div>
 
@@ -61,7 +77,7 @@ Open the **Agents** page from the robot icon in the left menu. The page requires
 | Definition  | Display name         | The name of the agent.                                                                                       |
 |             | Description          | A short description.                                                                                         |
 |             | Behaviour            | **Quicker, routine tasks** or **Harder, complex tasks**. See below.                                          |
-|             | Operating skill      | The skill the agent follows. The eye icon opens it (see 2.1.3).                                              |
+|             | Operating skill      | The skill the agent follows. The eye icon opens it (see 2.1.4).                                              |
 |             | Priority skills      | Other skills the agent reads after its operating skill.                                                      |
 |             | Artifacts to operate | The one artifact the agent operates.                                                                         |
 | Schedule    | On / off             | Turns scheduled runs on or off.                                                                              |
@@ -71,13 +87,13 @@ Open the **Agents** page from the robot icon in the left menu. The page requires
 
 <div data-with-frame="true"><img src=".gitbook/assets/agent_schedule.png" alt=""></div>
 
-**Behaviour** sets the size of the model the agent runs on. Riyu also offers **Quickest** for simple checks and, where the administrator offers several models, a choice of model instead of the behaviour. The KAWA page then shows only the behaviour.
+**Behaviour** sets the size of the model the agent runs on. Where the administrator offers several models, Riyu shows a **Model** list instead (for example Opus, Sonnet and Haiku), and the agent runs on the model picked there. Otherwise Riyu shows the behaviours, including **Quickest** for simple checks. The KAWA page always shows the behaviour, not the model.
 
 {% hint style="info" %}
 To change an agent, open it in Riyu. Changes are not made from KAWA.
 {% endhint %}
 
-#### 2.1.3 Operating skill and flight plan
+#### 2.1.4 Operating skill and flight plan
 
 The operating skill tells the agent what to do. Click the eye icon next to **Operating skill** to read it.
 
@@ -89,22 +105,27 @@ The operating skill tells the agent what to do. Click the eye icon next to **Ope
 
 Changes to the flight plan syntax are listed in the [kawa-dsl release notes](12_00_release_notes/python/kawa-dsl.md).
 
-#### 2.1.4 Runs
+#### 2.1.5 Runs
 
 * A scheduled run always uses the agent's own access rights.
-* In Riyu, **Run now** starts a run with the agent's own rights (**Run as the autopilot**) or with your own rights (**Run as me**). Everyone who can view the agent can use **Run as the autopilot**. **Run as me** is offered only to people who can change the agent.
-* Each agent has its own daily and monthly AI allowance.
-* The run history and run reports are in Riyu.
+* In Riyu, **Run now** on the agent's page starts a run with your own rights (**Run as me**). The arrow next to it also offers **Run as the autopilot**, which uses the agent's own rights, as scheduled runs do.
+* **Run as me** is available only to people who can change the agent. For everyone else who can view the agent, **Run now** runs it as the autopilot.
+* The agent's AI allowance (tokens per day and per month) covers its own runs: scheduled runs and **Run as the autopilot**. A run started with **Run as me** uses your own [AI token budget](08_00_administration/08_03_ai_token_budgets.md).
+* The run history and run reports are in Riyu. For each run, the table shows when it started, its trigger (**Scheduled** or **Manual**), who started it, whose rights it used, the model, the status, the steps, the tokens and the duration.
+
+<div data-with-frame="true"><img src=".gitbook/assets/riyu_autopilot_run.png" alt=""></div>
 
 In KAWA, **Details** at the top right shows the creator, the general access of the agent, and its creation and update dates. **Next run** and **Activity** are not reported to KAWA yet: see them in Riyu.
 
 <div data-with-frame="true"><img src=".gitbook/assets/agent_details.png" alt=""></div>
 
-#### 2.1.5 Sharing and access
+#### 2.1.6 Sharing and access
 
 An agent is shared with the **Share agent** dialog, from **Share** at the top right or from the **⋮** menu. See [Sharing AI agents, skills and Python tools](08_00_administration/08_01_permissions.md#id-2.7-sharing-ai-agents-skills-and-python-tools).
 
 An agent is also a member of the workspace: it appears under the **Agents** filter in **Settings → Permissions**. It needs access to the data its flight plan names. In Riyu, **Access** lists what the agent needs and whether it has it, and **Fix** gives what is missing, as far as your own rights allow.
+
+<div data-with-frame="true"><img src=".gitbook/assets/riyu_autopilot_access.png" alt=""></div>
 
 | Action                                   | Who can do it                                                                       |
 | ---------------------------------------- | ----------------------------------------------------------------------------------- |

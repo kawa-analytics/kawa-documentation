@@ -17,8 +17,9 @@ A budget is two token counts stored on the principal:
 
 * **Both windows always apply.** A user is blocked as soon as either one is used up, so both must be greater than zero for the user to work. A budget of `500000` daily and `0` monthly blocks the user.
 * **What counts** — input, output and reasoning tokens. Prompt-cache traffic is tracked but does not count towards the budget.
-* **What is covered** — everything Riyu runs on the user's behalf: chat, autopilot runs (counted against the user who created the autopilot), and agent-to-agent (A2A) calls made with the user's credentials.
-* **When it is checked** — at the start of each chat turn, autopilot run or A2A call. Work already in progress is never cut off, so a user can finish slightly above the cap; the next start is then refused.
+* **What is covered** — everything Riyu runs on the user's behalf: chat, autopilot runs the user starts with **Run as me**, and agent-to-agent (A2A) calls made with the user's credentials.
+* **What is not covered** — an autopilot's own runs: scheduled runs and runs started with **Run as the autopilot**. They use the autopilot's own **AI allowance** (tokens per day and per month), set in Riyu by the people who can change the autopilot. They do not count against its creator. See [AI Agents](../06_00_ai_integration.md#id-2.1-ai-agents).
+* **When it is checked** — at the start of each chat turn, **Run as me** autopilot run or A2A call. An autopilot's own runs are checked against its allowance in the same way. Work already in progress is never cut off, so a user can finish slightly above the cap; the next start is then refused.
 * **Who can set it** — KAWA administrators only. Users cannot change their own budget, and an account cannot be created with one: every new account starts at zero, whatever the creation request says.
 
 ## 2. Setting a budget
@@ -96,7 +97,7 @@ The budget is part of the user record, under `aiTokenBudget`:
 
 In Riyu, the user menu shows a **Usage** panel with the tokens consumed **Today** and **This month**, each against its cap and with the time of the next reset.
 
-When a budget is used up, Riyu refuses the request before it reaches the AI and explains why, in the chat, in the autopilot's run history, or in the A2A error:
+When a budget is used up, Riyu refuses the request before it reaches the AI and explains why, in the chat, in the run history of an autopilot started with **Run as me**, or in the A2A error:
 
 * `Your daily AI token budget is exhausted: 512,340 of 500,000 tokens used. It resets at 2026-09-18T00:00:00Z.`
 * `No AI token budget is configured for your account — AI features are disabled until an administrator grants one.`
