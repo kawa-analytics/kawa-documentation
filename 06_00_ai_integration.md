@@ -115,17 +115,28 @@ An agent is also a member of the workspace: it appears under the **Agents** filt
 
 ### 2.2 Sheet Metadata
 
-The AI features that assist configuration, such as the formula editor and chart suggestions, have access to sheet metadata from multiple sources:
+The AI features that assist configuration (formulas, formula and chart suggestions, mappings and dashboards) work better when they know what the sheet means. They read the column descriptions and the AI context of the sheet. You write both in the sheet model: **Model**, then the **Columns** and **AI Metadata** tabs.
 
-* Column details from the sheets: the name and type of each column. Column descriptions are used when the AI suggests descriptions for other columns.
+#### a. Column descriptions
 
-In order to configure the description for each column, go to the sheet model: Model > Three dots menu of any column > Update description
+In the **Columns** tab, each column shows its description under its name. Click **Add a description** to write one, or use **⋮** > **Update description**. **Describe N empty** asks the AI to suggest the missing descriptions: review them, then apply the ones you want. The **No description** filter lists the columns that still have none.
 
-<div data-with-frame="true"><img src=".gitbook/assets/ai_meta1.png" alt=""></div>
+<div data-with-frame="true"><img src=".gitbook/assets/column_descriptions.png" alt=""></div>
 
-* AI Metadata, which is a free-text field defined in the model. This allows you to provide any additional, context-specific information about your sheets to guide and enrich the AI's responses.
+#### b. AI Metadata
 
-Configuring the AI Metadata can also be done through the sheet model: Model > **AI Metadata** tab
+The **AI Metadata** tab holds the AI context of the sheet. Click **Apply** to save your changes.
+
+<div data-with-frame="true"><img src=".gitbook/assets/ai_metadata.png" alt=""></div>
+
+| Part                      | What it does |
+| ------------------------- | ------------ |
+| **AI context**            | Free text, up to 5000 characters: the rules that span columns, for example what "revenue" means in this sheet. |
+| **Example questions**     | Up to 10 typical questions about the sheet, 200 characters each. |
+| **Columns in AI context** | The columns of the sheet, with their descriptions. The **Include** switch leaves a column out of the export and of the context used to suggest descriptions. It does not hide the column from the other AI features. Descriptions are edited in the **Columns** tab; **Fix N in Columns** opens the ones without a description. |
+| **Context completeness**  | A checklist: AI context, column descriptions, excluded columns, sample rows. |
+| **Sample rows**           | **Send a few sample rows** lets the AI see a few real values of each column when it suggests descriptions. It is off by default. Values of personal-data columns are not sent for these suggestions. |
+| **Export**                | Downloads a text file with the sheet name, the AI context and the included columns (type, name and description). |
 
 ## 3. Connecting KAWA to your LLM through the Chat API
 
