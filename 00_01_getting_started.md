@@ -133,6 +133,6 @@ Those three paragraphs: **Data Source**, **Sheet** and **Dashboard** are giving 
 | Build and share data applications                            | [Publishing](05_00_publishing/)                            |
 | Connect KAWA to your Jupyter notebook to load and query data | [Python SDK](09_00_python_integration/09_01_python_sdk.md) |
 | Automate your workflows                                      | [Workflows](07_00_workflows/)                              |
-| Use AI to chat with your data                                | [AI Integration](06_00_ai_integration.md)                  |
+| Use AI to write formulas, charts and scripts; run AI agents  | [AI Integration](06_00_ai_integration.md)                  |
 | Build and share data models                                  | [Data Modeling](02_00_modeling/)                           |
 | Build impactful visualizations                               | [Visualizations](04_00_visualization/)                     |

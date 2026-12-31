@@ -109,7 +109,7 @@ Changes to the flight plan syntax are listed in the [kawa-dsl release notes](12_
 
 * A scheduled run always uses the agent's own access rights.
 * In Riyu, **Run now** on the agent's page starts a run with your own rights (**Run as me**). The arrow next to it also offers **Run as the autopilot**, which uses the agent's own rights, as scheduled runs do.
-* **Run as me** is available only to people who can change the agent. For everyone else who can view the agent, **Run now** runs it as the autopilot.
+* **Run as me** is available only to people who can change the agent. For people with the **Runner** level, **Run now** runs it as the autopilot. Viewers can see the agent but cannot run it.
 * The agent's AI allowance (tokens per day and per month) covers its own runs: scheduled runs and **Run as the autopilot**. A run started with **Run as me** uses your own [AI token budget](08_00_administration/08_03_ai_token_budgets.md).
 * The run history and run reports are in Riyu. For each run, the table shows when it started, its trigger (**Scheduled** or **Manual**), who started it, whose rights it used, the model, the status, the steps, the tokens and the duration.
 
@@ -130,7 +130,7 @@ An agent is also a member of the workspace: it appears under the **Agents** filt
 | Action                                   | Who can do it                                                                       |
 | ---------------------------------------- | ----------------------------------------------------------------------------------- |
 | See the agent in the list, open its page | Members the agent is shared with who have the **Manage AI agents** permission       |
-| Run the agent                            | Everyone who can view it (**Run as the autopilot**). **Run as me**: only people who can change it |
+| Run the agent                            | **Run as the autopilot**: people with the **Runner** level or above. **Run as me**: only people who can change it |
 | Change the agent                         | In Riyu only                                                                        |
 | Delete the agent                         | The owner and KAWA administrators                                                   |
 

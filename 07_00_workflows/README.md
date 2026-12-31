@@ -632,32 +632,6 @@ You can also start a workflow from the **Control panel** using a button:
 
 After that, users can run the selected workflows directly from the controls panel.
 
-### 6.4 Run from AI Chat (Agent commands)
-
-You can run a workflow from **AI Chat** as an agent command, but first you need to add it to the AI agent.
-
-#### a. Step 1. Add the workflow to the AI agent
-
-* Go to **Agents** and open the agent you need.
-* In the **Commands** section, click + (add command).
-* In the **Select workflows** modal:
-  * choose one or more workflows,
-  * click **Apply**.
-
-<div data-with-frame="true"><img src="../.gitbook/assets/workflows_run_history4.png" alt=""></div>
-
-After that, the selected workflows will appear as available commands for the agent.
-
-#### b. Step 2. Run the workflow from AI Chat
-
-* Open the **AI Chat** tab.
-* Select the agent in the left panel.
-* In **Agent commands**, click the workflow command you need to start it.
-
-<div data-with-frame="true"><img src="../.gitbook/assets/workflows_run_history5.png" alt=""></div>
-
-This is handy when you want to run a workflow without going to the editor or the Workflows list.
-
 ## 7. Reorder / Delete steps
 
 * **Reorder**: drag & drop steps in THEN. If you move a step above its data source, dependent steps show Invalid task ref; open them and re-bind fields via +.

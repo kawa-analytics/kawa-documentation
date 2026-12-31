@@ -155,7 +155,7 @@ Each project has its own page. The composer there opens conversations already sc
 | Base           | The data connection the project is built on                                   |
 | Instructions   | Standing guidance Riyu follows in every chat in the project                   |
 | Skills         | Reusable capabilities available to this project                               |
-| Data providers | External file sources the agent can read knowledge from, such as an SFTP drop |
+| Data providers | External file sources the agent can read from, such as an SFTP drop           |
 | Autopilots     | Agents that each operate one artifact, on a schedule or on demand, by following the flight plan of their operating skill |
 | Artifacts      | Everything Riyu has built in the project                                      |
 

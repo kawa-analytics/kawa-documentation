@@ -130,18 +130,6 @@ _**See:** Data Source — Example_
 
 ***
 
-## K
-
-### Knowledge
-
-**In KAWA:** A workspace section for connecting and integrating unstructured data (documents, files) into KAWA to support data-driven work. This feature requires a connection to OCR (Optical Character Recognition) and to a completion API.
-
-**How it relates to data modelling and standard terminology:** In the classic data classification, unstructured data is information in the form of files or documents that is not stored in tables. To convert this kind of content into text suitable for further processing, OCR is used. Then, text operations are performed using the completion API. So, Knowledge in KAWA follows the standard chain: unstructured data source → OCR → text → working with text via completion API.
-
-**Used in:**
-
-***
-
 ## P
 
 ### Python Tool
@@ -237,7 +225,7 @@ _**See also:** Field — Example_
 
 ### Workspace
 
-**In KAWA:** The top-level environment that contains data sources, sheets, views, reports, automations, knowledge, and teams. A workspace defines governance (roles, policies), resources, and collaboration boundaries for a project or organization.
+**In KAWA:** The top-level environment that contains data sources, sheets, views, reports, automations, and teams. A workspace defines governance (roles, policies), resources, and collaboration boundaries for a project or organization.
 
 **How it relates to data modelling and standard terminology:**
 

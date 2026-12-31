@@ -6,7 +6,7 @@ nav_order: 23
 
 # Applications
 
-Applications in KAWA let you create and deploy full-featured web apps directly on your datasets, using Views and Dashboards as pages. Each page can be customized to control user interactions such as filtering, sorting, grouping, and deploying/folding nodes.Also, the applications now include a built-in AI assistant for natural-language interaction with the data you see on the page.KAWA Applications make it quick and simple to turn raw data set into tailored interfaces that speed up work and help you make better decisions.
+Applications in KAWA let you create and deploy full-featured web apps directly on your datasets, using Views and Dashboards as pages. Each page can be customized to control user interactions such as filtering, sorting, grouping, and deploying/folding nodes. KAWA Applications make it quick and simple to turn raw data set into tailored interfaces that speed up work and help you make better decisions.
 
 ## 1. Creating applications
 
@@ -17,10 +17,6 @@ To create a new application, go to the Applications section and click on (+ Appl
 The next step after clicking the + Application button is to choose the sheets that your application will be based on.
 
 <div data-with-frame="true"><img src="../.gitbook/assets/application2.png" alt=""></div>
-
-After you pick the sheets, a Select agents window appears where you choose which chat agents (AI assistants) will be available in your application.
-
-<div data-with-frame="true"><img src="../.gitbook/assets/application3.png" alt=""></div>
 
 ## 2. Editing applications
 
@@ -88,15 +84,7 @@ Adjust who can view and edit it.
 
 <div data-with-frame="true"><img src="../.gitbook/assets/application9.png" alt=""></div>
 
-#### c. Pages/Agents Toggle
-
-Flip between page layout controls and AI-assistant settings.
-
-When you switch to the AI Agents tab, you can adjust every setting of the selected agent. This flexible setup lets you customize each assistant for different datasets, user roles, and use cases—making sure your team always has the right AI helper on hand.
-
-<div data-with-frame="true"><img src="../.gitbook/assets/application10.png" alt=""></div>
-
-#### d. Done
+#### c. Done
 
 When you’ve finished configuring, click Done in the top-right corner to save and exit the editor.
 
@@ -122,22 +110,12 @@ Shows your application’s name.
 
 Navigate between all published pages (Views, Dashboards, Presentations) in the order you defined.
 
-#### d. Chat with your data:
-
-Launch the context-aware AI assistant for natural-language queries against the visible dataset. Open a focused workspace where you pick an AI agent, choose from suggested prompts, or type your own questions. The agent uses your current page’s data to deliver context-aware answers—charts, tables, or summaries—in a clean, standalone view. Use the back link to return to the main application when you’re done.
-
-<div data-with-frame="true"><img src="../.gitbook/assets/application12.png" alt=""></div>
-
-<div data-with-frame="true"><img src="../.gitbook/assets/application13.png" alt=""></div>
-
-You can read more about this in the [AI Integration](../06_00_ai_integration.md) section.
-
 ### 3.2 Main Canvas (Content Area)
 
 * Renders the selected page—grid, chart, form, or custom view—in a fully interactive, read-only layout.
 * Users can filter, sort, group, collapse/expand nodes, and drill down into details according to the toggles you enabled during editing.
 
-This Viewer Mode is what your end users will interact with day-to-day: a streamlined, secure interface for exploring data and leveraging AI assistance without any editing distractions.
+This Viewer Mode is what your end users will interact with day-to-day: a streamlined, secure interface for exploring data without any editing distractions.
 
 <div data-with-frame="true"><img src="../.gitbook/assets/application14.png" alt=""></div>
 

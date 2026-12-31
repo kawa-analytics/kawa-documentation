@@ -108,4 +108,4 @@ From the first conversation after the restart, traces appear in the LangSmith pr
 
 **Which models does Riyu need?** Riyu works best with a current frontier model behind `large`. Tool calling and streaming are required, which every provider in the table above supports.
 
-**What about the AI features inside the KAWA workspace?** Formula assist, chart generation and the data chat use KAWA's own LLM configuration, which can be pointed at the same gateway so all AI traffic shares one policy and one LangSmith project.
+**What about the AI features inside the KAWA workspace?** Formula assist and chart generation use KAWA's own LLM configuration, which can be pointed at the same gateway so all AI traffic shares one policy and one LangSmith project.

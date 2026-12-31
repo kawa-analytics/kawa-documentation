@@ -38,7 +38,7 @@
 Some things are never lent. The delegate always keeps their own:
 
 * **Role** — the delegate's own role always applies. An Explorer cannot be a delegate (see section 5).
-* **Application-wide permissions** — such as access to Generative AI. If the delegate does not have it, Generative AI and AI Chat stay hidden, even when the delegator has access.
+* **Application-wide permissions** — such as access to Generative AI. If the delegate does not have it, Generative AI stays hidden, even when the delegator has access.
 * **API keys, user settings and profile, and secret overrides.**
 * **Perimeters** — the row-level restrictions that apply to the delegate.
 * **Team-admin rights** — the delegate does not become an administrator of the delegator's teams. They can still manage teams if the delegator's workspace permissions allow it.
