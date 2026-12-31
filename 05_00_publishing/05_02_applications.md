@@ -35,7 +35,14 @@ The left sidebar lets you fully control your application’s structure:
 
 #### b. Add New Pages
 
-* Hit the + button to add a new page - choose from View, Dashboard, or Presentation.
+Click the **+** button next to the application title and choose the type of page to add:
+
+* **View**: a view of one of the application's sheets.
+* **Dashboard**: a free canvas of widgets, with unlimited height.
+* **Slides**: a set of fixed-size slides with widgets, similar to PowerPoint.
+* **Doc**: a document-style page that combines formatted text and widgets.
+
+To learn more about dashboards, slides and docs, see [Reports](05_01_reports.md).
 
 <div data-with-frame="true"><img src="../.gitbook/assets/application5.png" alt=""></div>
 
@@ -51,18 +58,18 @@ The left sidebar lets you fully control your application’s structure:
 
 ### 2.2 Main Canvas (Content Area)
 
-Renders your active page - whether it’s a sheet, dashbord, presentation, or any custom view—in a live, fully interactive workspace.
+Renders your active page - whether it’s a view, dashboard, slides or doc - in a live, fully interactive workspace.
 
 Above it, the toolbar gives you one-click access to:
 
 * Configure: after clicking the Configure button, the Add new control panel opens from the right side of the screen. You can read more about this in the [Control Panel](../02_00_modeling/02_01_control_panel.md) section.
 * Added active Controls.
 
-Within the canvas itself, users can filter, sort, group, collapse/expand nodes, and even edit records directly. Which of these features are available at any moment depends on your settings in the Right Sidebar (Page Settings): toggling off “Add/Remove filters” will cause the filter icon of each column to disappear and in the canvas itself and block the creation of new filters, and disabling the "Change Aggregation" feature will prevent you from changing the aggregation of each column. In this way, every control on the canvas reflects the toggles you choose, ensuring that the page’s behavior always matches your configuration.
+Within the canvas itself, users can filter, sort, group, collapse/expand nodes, and even edit records directly. Which of these features are available at any moment depends on your settings in the Right Sidebar (Page Settings): toggling off “Add/Remove filters” removes the **Filters** and **Top** buttons from the toolbar and the filter icon of each column, and blocks the creation of new filters, and disabling the "Change Aggregation" feature will prevent you from changing the aggregation of each column. In this way, every control on the canvas reflects the toggles you choose, ensuring that the page’s behavior always matches your configuration.
 
 ### 2.3 Right Sidebar (Page Settings)
 
-Provides on/off toggles and text fields to customize the active page. The right sidebar offers context-sensitive controls for tweaking the active page. Depending on whether you’re editing a View, Dashboard or Presentation, you’ll see options to rename the page, turn on or off interactive features (like filtering, grouping or inline editing), adjust aggregation and field visibility, and configure other page-specific behaviors. Use these settings to fine-tune both the look and functionality of each page in your application.
+Provides on/off toggles and text fields to customize the active page. The right sidebar offers context-sensitive controls for tweaking the active page. Depending on whether you’re editing a View, Dashboard, Slides or Doc, you’ll see options to rename the page, turn on or off interactive features (like filtering, grouping or changing data in the grid), adjust aggregation and field visibility, and configure other page-specific behaviors. Use these settings to fine-tune both the look and functionality of each page in your application.
 
 <div data-with-frame="true"><img src="../.gitbook/assets/application6.png" alt=""></div>
 
@@ -80,7 +87,7 @@ Delete or add the underlying data source for this page.
 
 #### b. Share
 
-Adjust who can view and edit it.
+Adjust who can access the application. In the **Share application** dialog, add people, AI agents or teams, give each one the **Viewer**, **Editor** or **Admin** level, and set the **General access** for the workspace. See [Sharing Apps](../08_00_administration/08_01_permissions.md#id-2.4-sharing-apps).
 
 <div data-with-frame="true"><img src="../.gitbook/assets/application9.png" alt=""></div>
 
@@ -98,17 +105,17 @@ In Viewer Mode, your team sees the clean, final version of the app—no editing 
 
 ### 3.1 Left Sidebar
 
-#### a. Back Arrow:
-
-Return to the Home - Applications page.
-
-#### b. App Title:
+#### a. App Title:
 
 Shows your application’s name.
 
+#### b. ⋮ Menu:
+
+Next to the title. **Edit application** opens the Page Editor (it is disabled if you cannot edit the application). **Go to home page** returns to the Home - Applications page. On a shared application, the menu also offers **Revert changes**, which goes back to the last published version.
+
 #### c. Page List:
 
-Navigate between all published pages (Views, Dashboards, Presentations) in the order you defined.
+Navigate between all published pages (Views, Dashboards, Slides, Docs) in the order you defined.
 
 ### 3.2 Main Canvas (Content Area)
 
@@ -117,14 +124,12 @@ Navigate between all published pages (Views, Dashboards, Presentations) in the o
 
 This Viewer Mode is what your end users will interact with day-to-day: a streamlined, secure interface for exploring data without any editing distractions.
 
-<div data-with-frame="true"><img src="../.gitbook/assets/application14.png" alt=""></div>
-
 #### a. Exploration mode
 
-On this toolbar you’ll see the Explore button (binoculars icon) with a dropdown. It lets you instantly switch between three data exploration modes.
+The Explore button (binoculars icon) in the toolbar opens a menu with three ways to explore the data of the page: **Explore in grid**, **Explore in chart** and **Explore in pivot**. The button is available when **Explore view** is on in the page settings.
 
-<div data-with-frame="true"><img src="../.gitbook/assets/application15.png" alt=""></div>
+<div data-with-frame="true"><img src="../.gitbook/assets/application14.png" alt=""></div>
 
-With one click, you can pick the best view for your current dataset—no need to rebuild pages or start from scratch.
+Your choice opens in **Exploration mode**, without changing the page. Click **Save** to keep it as an exploration view, or **Cancel** to return to the page. For example, **Explore in chart** lets you ask a question to get a chart, or build one yourself in **Chart configuration**.
 
 <div data-with-frame="true"><img src="../.gitbook/assets/application16.png" alt=""></div>
