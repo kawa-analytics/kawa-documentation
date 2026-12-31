@@ -11,7 +11,7 @@ The versions are listed newest first. Each one lists what a user of the command 
 
 ## 3.0.4
 
-**Release candidate:** 3.0.4rc1, 30 December 2026 (`pip install kawa-dsl==3.0.4rc1`). The final version is not released yet.
+**Release candidate:** 3.0.4rc2, 31 December 2026 (`pip install kawa-dsl==3.0.4rc2 kywy==3.0.4rc2`). The final version is not released yet.
 
 Connectors, the audit trail, `kawa artifact entities`, the formulas of a workflow step and the selection of an autopilot's runs need KAWA 3.0.4.
 
@@ -26,11 +26,14 @@ Connectors, the audit trail, `kawa artifact entities`, the formulas of a workflo
 * **Autopilots** — `parallel = N` in a flight plan, from 1 to 8, shares the items of a run between several agents.
 * **Autopilots** — `as_of` in a flight plan reads the business date from the data. Date filters can be relative to it, such as `lt = { as_of = -14 }`.
 * **Autopilots** — a metric with `for = "<list>"` is read once per item.
+* **Autopilots** — in a flight plan, `stamp = { <column> = { now = true } }` writes the time of a new row in a date or date and time column. A time sent by the agent is refused.
+* **Autopilots** — `pilot` looks for each figure the agent writes in what the run read before. For a figure without a source, the agent says how it got it with `pilot figure`, and the report lists it under **Figures**. The text is never refused.
+* **Autopilots** — reading the runs of an autopilot needs the right to run it.
 * **Autopilots** — a run remembers: `pilot note` leaves a note to the next run, and `pilot issue` keeps a finding open until a later run closes it.
 * **Autopilots** — a run records more: the reason of a write (`--why`), the old and new values of an update, and the certainty of a judgement (`--certainty`).
 * **Autopilots** — `pilot validate --live` puts every check of the flight plan to a wrong value, without writing anything, and names those it could not prove.
 * **Autopilots** — a new autopilot gets 150,000 AI tokens a day and 3,000,000 a month by default. It was 10,000 and 50,000, less than one real run a day.
-* **Agent skills** — `build-kawa-artifact` 4.8.0: a page can read the audit trail, record a decision, show the formula of a column and select the runs of an autopilot.
+* **Agent skills** — `build-kawa-artifact` 4.10.0: a page can read the audit trail, record a decision, show the formula of a column, select the runs of an autopilot and show where its figures come from.
 
 **Fixes**
 

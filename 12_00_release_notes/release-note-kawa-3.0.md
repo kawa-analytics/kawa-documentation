@@ -125,7 +125,7 @@ A workflow and a data source can carry a criticality: low, medium or high. It is
 
 ### Patch 3.0.4
 
-**Release candidate:** 3.0.4rc1, 30 December 2026. The final version is not released yet.
+**Release candidate:** 3.0.4rc2, 31 December 2026. The final version is not released yet.
 
 **Server**
 
@@ -136,6 +136,7 @@ A workflow and a data source can carry a criticality: low, medium or high. It is
 * **Workflows** — the run history says when a step found no rows and the steps after it were skipped. A workflow that is already deployed says it once it is deployed again.
 * **Applications** — an application reads the definition of a sheet or a data source by its tag, columns and formulas included, with `GET /artifact-api/entities`.
 * **Agents** — the runs of an agent can be selected by start date and by outcome.
+* **Agents** — the runs of an agent are read only by the people who may run it, in the audit trail too unless they have `AUDITOR`. Seeing the agent is no longer enough: give the right to run it to the people who follow its runs.
 * **Sharing** — an item stays in its folder when its sharing is saved. It moved to the top of Shared.
 * **Folders** — moving a folder onto an artifact is refused. The folder disappeared from the tree with its contents. Creating a folder with an empty name, a name already used or a deleted parent is refused with a clear error.
 * **Security** — Apache HttpClient is upgraded to a version without known vulnerabilities.
@@ -159,10 +160,12 @@ A workflow and a data source can carry a criticality: low, medium or high. It is
 * **Sheets** — the bottom of the SQL editor is visible again in the **Edit formula** dialog.
 * **Data sources** — an archived column stays in its edition rule, and the rule applies again when the column is restored.
 * **Data sources** — **Check access** says why an Explorer cannot add columns.
+* **Data sources** — the data samples are in the **+ Data source** menu, under **Use a data sample**. They were cards always open on the page.
 * **Control panel** — a hint explains that the operator of a filter is only the initial one: once a user changes the filter, their own operator is kept.
 * **Applications** — an Explorer who edits their own application is no longer offered to create a control panel filter, which was refused on save.
 * **Dashboards and applications** — a new name or a new sharing shows at once in the sidebar and the header. It sometimes needed a reload.
 * **User profile** — **Apply** is enabled when only the perimeter changes.
+* **Permissions** — the permission to read the whole audit trail is given to a member in the **Admin** group.
 * **Markdown** — a link to a heading of the same page scrolls to it. It reloaded KAWA.
 * **Menus** — a long section title wraps instead of making the menu scroll sideways.
 
@@ -173,4 +176,5 @@ A workflow and a data source can carry a criticality: low, medium or high. It is
 
 **Python runner**
 
+* **Scripts** — a script runs on the version of kywy installed with the runner, exactly. A script that asks for another version of kywy in its packages is no longer installed: remove that version.
 * **Security** — when the packages of a script cannot be installed, the error no longer prints the environment variables of the runner.

@@ -6,7 +6,7 @@ Riyu is delivered as one image. Each version is named after the tag of that imag
 
 ## 3.0.4
 
-**Release candidate:** 3.0.4rc1, 30 December 2026. The final version is not released yet.
+**Release candidate:** 3.0.4rc2, 31 December 2026. The final version is not released yet.
 
 **New**
 
@@ -18,6 +18,11 @@ Riyu is delivered as one image. Each version is named after the tag of that imag
 * **Autopilots** — the page of a run shows everything the run recorded, such as the old and new values of a change, its reason, and why an action was refused.
 * **Autopilots** — the AI allowance is checked while a run works. A run that uses it up is stopped and marked as incomplete. A new autopilot gets 150,000 tokens a day and 3,000,000 a month by default.
 * **Autopilots** — in the chat, you can ask what an autopilot did, why a run stopped or what its report said.
+* **Autopilots** — each figure an autopilot writes is traced to the data it read. The report of a run counts them under **Figures**, and lists those without a source with the explanation of the autopilot.
+* **Autopilots** — a flight plan can have the time of a new row written for the autopilot, which has no clock and guessed it.
+* **Autopilots** — only the people who can run an autopilot see its runs. The others read why, and whom to ask.
+* **Projects** — **More**, then **Rename project**, changes the name of a project from its page.
+* **Artifacts** — in the gallery of a project, **Others** groups the images, videos, archives and other files.
 * **Models** — in the account menu, **Model** is one list, grouped by maker, with a description of each model.
 * **Administration** — `GET /health` and `GET /version` answer for Riyu itself, without a login.
 * **Command line** — the `kawa` command line of the agent carries the changes of kawa-dsl 3.0.4. See the [kawa-dsl release notes](python/kawa-dsl.md).
@@ -25,6 +30,8 @@ Riyu is delivered as one image. Each version is named after the tag of that imag
 **Fixes**
 
 * **Appearance** — a change between light and dark made in another tab is followed.
+* **Themes** — an older theme that lacks some colors or text styles is completed when you edit it with Riyu.
+* **Scripts** — the scripts Riyu writes open a sheet by its tag. A script failed when it was run by an autopilot or a person the sheet was not shared with.
 * **Security** — a library of the image is upgraded to a version without known vulnerabilities.
 
 ## 3.0.3

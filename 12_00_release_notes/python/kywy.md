@@ -10,8 +10,9 @@ The versions are listed newest first.
 
 ## 3.0.4
 
-**Release candidate:** 3.0.4rc1, 30 December 2026 (`pip install kywy==3.0.4rc1`). The final version is not released yet.
+**Release candidate:** 3.0.4rc2, 31 December 2026 (`pip install kywy==3.0.4rc2`). The final version is not released yet.
 
+* **Queries** — `kawa.sheet(sheet_tag='…')` opens a sheet by its tag, which stays the same when the sheet is renamed. The sheet is found even when it is not shared with the caller, who still reads only the rows they may read. Needs KAWA 3.0.1 or later.
 * **Playbooks** — `@kawa_playbook` takes `check=`, a function `check(outputs, inputs)` that verifies the content of the agent's answer. The agent corrects what the function refused, two times at most. If the answer is still wrong, the run stops with the reasons.
 * **Playbooks** — when an output table declares the text columns `check` and `check_reason`, its rows are marked `passed` or `failed` instead, and the run goes on. A missing row still stops it.
 
