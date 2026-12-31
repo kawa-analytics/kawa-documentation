@@ -372,7 +372,7 @@ The owner of the data source can change its default readers. Other users need ed
 
 **Who changes the data**
 
-The **Editor** level alone does not let a user change the data. Rights to edit cells, add or remove rows and add columns come from **Permissions → Edition rules**. The owner and KAWA administrators do not need a rule.
+The **Editor** level alone does not let a user change the data. Rights to edit cells, add or remove rows and add columns come from **Permissions → Edition rules**. The owner and KAWA administrators do not need a rule. All four rights are available on input tables and on data sources loaded with the Python client. When the rows of a data source come from a pipeline, the tab shows only **Edit cells** and **Add columns**, because rows cannot be added or removed by hand. Live connections and access tables have no **Edition rules** tab: the data of a live connection cannot be changed in KAWA, and the data of an access table can be changed only by its owner and KAWA administrators.
 
 <div data-with-frame="true"><img src="../.gitbook/assets/edition_rules.png" alt=""></div>
 
