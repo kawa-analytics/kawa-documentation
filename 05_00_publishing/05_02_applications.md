@@ -6,7 +6,7 @@ nav_order: 23
 
 # Applications
 
-Applications in KAWA let you create and deploy full-featured web apps directly on your datasets, using Views and Dashboards as pages. Each page can be customized to control user interactions such as filtering, sorting, grouping, and deploying/folding nodes. KAWA Applications make it quick and simple to turn raw data set into tailored interfaces that speed up work and help you make better decisions.
+Applications in KAWA let you create and deploy full-featured web apps directly on your datasets, using Views, Dashboards, Slides and Docs as pages. Each page can be customized to control user interactions such as filtering, sorting, grouping, and deploying/folding nodes. KAWA Applications make it quick and simple to turn raw data set into tailored interfaces that speed up work and help you make better decisions.
 
 ## 1. Creating applications
 
@@ -14,7 +14,7 @@ To create a new application, go to the Applications section and click on (+ Appl
 
 <div data-with-frame="true"><img src="../.gitbook/assets/application1.png" alt=""></div>
 
-The next step after clicking the + Application button is to choose the sheets that your application will be based on.
+The next step after clicking the + Application button is to choose the sheets that your application will be based on. Keep **Add default grid as pages for selected sheets** on to create a View page from the default grid of each selected sheet.
 
 <div data-with-frame="true"><img src="../.gitbook/assets/application2.png" alt=""></div>
 
@@ -119,7 +119,7 @@ Navigate between all published pages (Views, Dashboards, Slides, Docs) in the or
 
 ### 3.2 Main Canvas (Content Area)
 
-* Renders the selected page—grid, chart, form, or custom view—in a fully interactive, read-only layout.
+* Renders the selected page (view, dashboard, slides or doc) in a fully interactive layout. The data is read-only unless data editing is enabled in the page settings (**Patch data in grid** or **Edit data in grid**, depending on the data source).
 * Users can filter, sort, group, collapse/expand nodes, and drill down into details according to the toggles you enabled during editing.
 
 This Viewer Mode is what your end users will interact with day-to-day: a streamlined, secure interface for exploring data without any editing distractions.
